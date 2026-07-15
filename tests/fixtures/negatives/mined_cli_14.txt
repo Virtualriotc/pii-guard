@@ -1,0 +1,10 @@
+    emit("[3/4] verify (canary + side-channel preflight)")
+    kwargs = {} if preflight_fn is None else {"preflight_fn": preflight_fn}
+    result = run_onboarding(
+        config=config,
+        ask=_ask,
+        emit=lambda line: emit(f"  {line}"),
+        masker_fn=masker_fn,
+        env_writer=writer,
+        **kwargs,
+    )

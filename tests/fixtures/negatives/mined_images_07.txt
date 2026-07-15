@@ -1,0 +1,13 @@
+    def _walk(node: object) -> None:
+        if _is_image_block(node):
+            images.append(node)  # type: ignore[arg-type]
+            return  # don't descend into an image block's own source
+        if isinstance(node, dict):
+            for v in node.values():
+                _walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                _walk(v)
+
+    _walk(body_json)
+    return images

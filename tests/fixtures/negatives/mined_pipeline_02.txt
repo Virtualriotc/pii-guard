@@ -1,0 +1,4 @@
+Return the ProxyDecision from (c). ANY exception anywhere -> a BLOCK decision:
+this transformer NEVER returns a `forward` on an error path, so a bug here cannot
+turn into a leak. The proxy itself also fail-closes on a raised exception, but we
+catch here too so the audit line is still written and the block reason is stable.

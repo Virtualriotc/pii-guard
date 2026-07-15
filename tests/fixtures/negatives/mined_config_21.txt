@@ -1,0 +1,12 @@
+def _coerce(field_type: type, value: object) -> object:
+    """Coerce a TOML-parsed value to the dataclass field type (best effort)."""
+    if field_type is bool:
+        return bool(value)
+    if field_type is int:
+        return int(value)  # type: ignore[arg-type]
+    if field_type is str:
+        return str(value)
+    return value
+
+def load_config(path: str | os.PathLike[str] | None = None) -> Config:
+    """Load config from TOML, falling back to defaults.

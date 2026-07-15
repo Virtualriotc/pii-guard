@@ -1,0 +1,2 @@
+# Key names whose VALUE is a credential regardless of value shape.
+_SECRET_KEY_NAMES = frozenset({"client_secret", "password", "token", "api_key", "secret", "apikey", "access_token", "refresh_token", "private_key"})

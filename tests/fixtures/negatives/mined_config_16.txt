@@ -1,0 +1,4 @@
+    # --- high-risk fail-closed ---
+    block_high_risk_sources: bool = True
+    high_risk_min_bytes: int = 50_000  # content >= this w/ ANY PII -> block (strict)
+    bulk_min_records: int = 10  # tabular / JSON-array w/ >= this many PII rows -> block

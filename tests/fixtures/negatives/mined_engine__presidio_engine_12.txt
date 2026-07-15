@@ -1,0 +1,14 @@
+class PresidioEngine:
+    """Warm, in-process PII/secrets detector. Implements the Engine protocol."""
+
+    def __init__(self, language: str = "de", entropy_secret: bool = False) -> None:
+        self.language = language
+        self._pattern_recognizers = _build_pattern_recognizers(language, entropy_secret)
+        self._ner_backend = "none"
+        self._gliner = None
+        self._spacy = None
+        self._torch = None
+        self._load_ner()
+        self._warm()
+
+    # -- model loading ------------------------------------------------------

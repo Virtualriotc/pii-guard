@@ -1,0 +1,2 @@
+def build_app(cfg: Config) -> web.Application:
+    """Build the aiohttp application (used by run_proxy and by tests).

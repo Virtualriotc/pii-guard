@@ -1,0 +1,6 @@
+"""Safe request-body buffering + bounded decompression.
+
+This is the ONLY place a request body is decompressed: the proxy disables
+aiohttp's built-in request auto-decompression (`auto_decompress=False`) so the
+raw wire bytes reach here and these caps actually execute (before the C1 fix,
+aiohttp inflated the body first and these caps were dead code).

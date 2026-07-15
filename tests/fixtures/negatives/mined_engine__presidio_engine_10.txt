@@ -1,0 +1,8 @@
+def _build_pattern_recognizers(
+    language: str, entropy_secret: bool = False
+) -> list[EntityRecognizer]:
+    """Layer 1 + pattern/context DE recognizers + secrets, run directly.
+
+    We call each recognizer's .analyze(text, entities, nlp_artifacts=None)
+    ourselves rather than going through AnalyzerEngine, so no spaCy NLP pipeline
+    (and its model download) is required just for tokenization.

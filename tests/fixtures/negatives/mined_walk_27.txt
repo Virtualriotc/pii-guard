@@ -1,0 +1,19 @@
+        A numeric tax id / credit-card / phone can arrive as a JSON number, which
+        the string-only walk skipped entirely — forwarding raw digits. We
+        stringify, scan, and:
+          - if the value flags a block-class kind or a secret, signals are
+            recorded and policy blocks the request (raw digits never forwarded);
+          - if it flags a mask-class kind, we return the STRING label (the JSON
+            number becomes a string placeholder — safe, never the raw number);
+          - if nothing is detected, we return the ORIGINAL scalar unchanged, so
+            harmless numbers (max_tokens, temperature) keep their JSON type.
+        `bool` is handled by the caller (never PII; passed through as-is).
+        """
+        text = str(value)
+        masked = self.mask_string(text, source=source)
+        # If the scan removed/relabelled anything, the string differs from the
+        # original stringified value -> forward the (string) label, never the raw
+        # number. Otherwise keep the original scalar type.
+        if masked != text:
+            return masked
+        return value

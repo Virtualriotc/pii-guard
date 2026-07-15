@@ -1,0 +1,22 @@
+    A managed-settings file is a system-level policy override the user cannot
+    change from their own settings; if it forces a non-proxy base URL, traffic
+    leaves un-masked. A file that also points at the proxy is fine.
+    """
+    reasons: list[str] = []
+    for raw_path in managed_settings_paths:
+        path = Path(raw_path)
+        if not path.exists():
+            continue  # absent policy file = no override
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, ValueError):
+            # Unreadable/invalid policy file -> fail closed (can't prove it safe).
+            reasons.append(f"managed-settings unreadable: {path.name}")
+            continue
+        env = data.get("env") if isinstance(data, dict) else None
+        if isinstance(env, dict) and BASE_URL_ENV in env:
+            if not _base_url_is_proxy(env.get(BASE_URL_ENV), config):
+                reasons.append(
+                    f"managed-settings override forces {BASE_URL_ENV} off the proxy"
+                )
+    return reasons

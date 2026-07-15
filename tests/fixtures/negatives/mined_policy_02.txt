@@ -1,0 +1,15 @@
+  STRICT (opt-in via PII_GUARD_MODE=strict):
+    - the paranoid posture: open-class kinds move from mask -> BLOCK too (never
+      forward a name the NER is only "somewhat sure" about), on top of everything
+      STANDARD already blocks.
+
+Block reasons name the TYPE + a location word ("bulk source", "oversized
+content", "encoded blob"), never a raw value — `PolicySignals` carries no values.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .config import Config
+from .contract import EntityKind

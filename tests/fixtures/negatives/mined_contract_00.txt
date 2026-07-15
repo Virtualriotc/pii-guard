@@ -1,0 +1,12 @@
+"""Shared contract — the single source of truth for cross-workstream types.
+
+Defined ONCE here; all workstreams import these and must not redefine them.
+Names and types are law: the engine, masker, proxy, hooks, and audit code all
+depend on these exact shapes.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import Enum
+from typing import Protocol

@@ -1,0 +1,5 @@
+    def _load_ner(self) -> None:
+        """Load GLiNER (primary); fall back to spaCy de_core_news_lg."""
+        try:
+            import torch
+            from gliner import GLiNER  # local import: heavy dependency

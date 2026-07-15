@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pii-guard"
+version = "0.1.0"
+description = "Local, fail-closed masking proxy for the Claude Code CLI — PII and secrets are masked or blocked before the outbound Anthropic API call, fully offline."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "PII Guard contributors" }]
+keywords = ["pii", "privacy", "dlp", "claude-code", "proxy", "presidio", "gliner", "ner", "security"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Transport foundation needs only aiohttp; stdlib covers hmac/hashlib/json/re/
+# base64/gzip/zlib/tomllib. The detection engine is the [engine] extra below.
+dependencies = [
+    "aiohttp>=3.9",
+]
+
+[project.scripts]
+pii-guard = "pii_guard.cli:main"
+
+[project.optional-dependencies]
+# Detection engine — the [engine] extra. `pii-guard init` downloads the GLiNER
+# model once (then runs offline). Pins are known-good lower bounds (the versions
+# this was built and tested against): presidio 2.2.363, gliner 0.2.27,
+# torch 2.12, transformers 5.6.
+engine = [
+    "presidio-analyzer>=2.2.363",
+    "presidio-anonymizer>=2.2.363",
+    # German NER: GLiNER (urchade/gliner_multi_pii-v1, Apache-2.0) on torch.
+    # Model weights (~1.1 GB) download once via `pii-guard init`, then run fully
+    # offline (HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1).
+    "gliner>=0.2.13",
+    "torch>=2.2",
+    "transformers>=4.40",
+]
+dev = [
+    "pytest>=8",
+    # Precision harness: presidio-evaluator (SpanEvaluator + ModelError). Metric-
+    # only, runs offline; used by tools/ + optional tests, never the runtime proxy.
+    "presidio-evaluator>=0.2.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+include = ["pii_guard*"]

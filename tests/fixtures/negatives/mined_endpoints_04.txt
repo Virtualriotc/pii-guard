@@ -1,0 +1,9 @@
+    if method in ("GET", "HEAD"):
+        # Bare HEAD / (Claude Code's health probe) and allowlisted GETs pass.
+        if method == "HEAD" and path == "/" and not has_query:
+            return RouteAction.PASSTHROUGH
+        if path in ALLOW_GET_PATHS and not has_query:
+            return RouteAction.PASSTHROUGH
+        # Allowlisted GET path that carries a query -> block (unknown query surface).
+        # Unknown GET path with or without query -> block.
+        return RouteAction.BLOCK

@@ -1,0 +1,11 @@
+            self._spacy = spacy.load("de_core_news_lg")
+            self._ner_backend = "spacy"
+            log.info("engine: NER backend = spaCy de_core_news_lg (fallback)")
+        except Exception as exc:  # pragma: no cover
+            log.error(
+                "engine: no NER backend available (%s). Open-class PII "
+                "(PERSON/LOCATION/ORG) will NOT be detected. TODO: install a "
+                "German NER model.",
+                type(exc).__name__,
+            )
+            self._ner_backend = "none"

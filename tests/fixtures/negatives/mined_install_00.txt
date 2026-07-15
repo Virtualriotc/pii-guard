@@ -1,0 +1,10 @@
+"""Wire the masker into the proxy without touching proxy.py.
+
+`install_masker(engine, config)` builds a request transformer that:
+  - derives the per-session key from the ctx session id (`session.session_key_for`);
+  - runs `walk.redact_json(body, engine, masker, session_key, config)`;
+  - returns the resulting `ProxyDecision` (forward masked | block).
+
+It then registers that transformer via `proxy.set_request_transformer(...)`.
+Fail-closed: if the ctx is missing a session key or anything raises, the
+transformer returns a BLOCK decision (never forwards raw).

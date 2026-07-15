@@ -1,0 +1,6 @@
+"""W5 preflight gate — refuse "protected" unless side channels are shut off.
+
+The proxy only governs inference. Telemetry (OTEL body events), feedback uploads,
+and other nonessential traffic reach Anthropic *around* the proxy and would route
+PII past the guard (meta-plan §2.4). Onboarding must not declare the session
+protected until every side channel is locked and the base URL points at us.

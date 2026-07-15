@@ -1,0 +1,15 @@
+    def _scan_query(self, text: str) -> None:
+        from urllib.parse import parse_qsl
+
+        qs = text.split("?", 1)[-1]
+        try:
+            pairs = parse_qsl(qs, keep_blank_values=True)
+        except ValueError:
+            return
+        for k, v in pairs:
+            if k.strip().lower() in _SECRET_KEY_NAMES:
+                self.key_name_secret = True
+            det = self._detect(v)
+            self._note(det)
+            if det.has_secret:
+                self.kinds.add(EntityKind.SECRET)

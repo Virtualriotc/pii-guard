@@ -1,0 +1,9 @@
+def set_request_transformer(fn: Callable[[bytes, dict], ProxyDecision]) -> None:
+    """Install the real masker-caller (W3 wires `walk.redact_json`)."""
+    global _request_transformer
+    _request_transformer = fn
+
+def reset_request_transformer() -> None:
+    """Restore the fail-closed default (no inference forwarded)."""
+    global _request_transformer
+    _request_transformer = _default_block_transformer

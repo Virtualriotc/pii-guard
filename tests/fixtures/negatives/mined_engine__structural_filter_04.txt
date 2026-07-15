@@ -1,0 +1,25 @@
+# UNAMBIGUOUS structural patterns — provably NOT a human name. A span overlapping
+# one of these is dropped regardless of the NER score (a UUID/hex/base64/URL/path
+# is never a name). These are NOT score-gated.
+_UNAMBIGUOUS_PATTERNS: tuple[re.Pattern[str], ...] = (
+    # RFC-4122 UUID.
+    re.compile(
+        r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+        r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"
+    ),
+    # Long hex run (>= 16 hex chars) — commit shas, digests, hex tokens.
+    re.compile(r"\b[0-9a-fA-F]{16,}\b"),
+    # base64-ish blob (>= 24 chars, base64 alphabet, optional padding).
+    re.compile(r"\b[A-Za-z0-9+/]{24,}={0,2}"),
+    # URL (http/https/ftp/file scheme).
+    re.compile(r"\b(?:https?|ftp|file)://[^\s\"'<>]+", re.IGNORECASE),
+    # Filesystem path: absolute (/a/b) or with an extension (walk.py, a/b.py),
+    # requires at least one slash so a lone dotted word doesn't match here (that
+    # is handled by the dotted-identifier rule below).
+    re.compile(r"(?:/[\w.\-]+)+(?:\.\w+)?|\b[\w.\-]+/[\w./\-]+"),
+    # Model/protocol ids: claude-*, gpt-*, msg_*, toolu_*, tool_*, req_* — a name
+    # is NEVER `claude-opus-4-8` or `msg_01ABCdef` (opaque ids / model names), so
+    # these are provably non-name and drop regardless of score.
+    re.compile(r"\b(?:claude|gpt|gemini|llama|mistral)[-.][\w.\-]+\b", re.IGNORECASE),
+    re.compile(r"\b(?:msg|toolu|tool|req|run)_[A-Za-z0-9]+\b"),
+)

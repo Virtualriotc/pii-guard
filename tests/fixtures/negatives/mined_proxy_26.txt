@@ -1,0 +1,14 @@
+    `auto_decompress=False` is REQUIRED for the DoS caps to work: aiohttp would
+    otherwise decompress the request body internally BEFORE `read_body_safe`
+    runs, making its bomb/ratio/depth caps dead code (and it would also strip
+    Content-Encoding, breaking our own bounded decompressor on legit gzip). With
+    it off, `request.read()` yields the RAW wire bytes (gzip magic intact) and
+    `read_body_safe` performs the only, bounded decompression.
+    """
+    app = web.Application(
+        client_max_size=cfg.max_compressed_bytes + 1024,
+        handler_args={"auto_decompress": False},
+    )
+    app[_CONFIG_KEY] = cfg
+    app.router.add_route("*", "/{tail:.*}", _handle)
+    return app

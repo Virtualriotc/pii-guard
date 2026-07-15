@@ -1,0 +1,26 @@
+    Only lowers scores; never drops a span (the threshold filter decides that).
+    Preserves `degraded`. Returns `det` unchanged if there is no code cue.
+    """
+    if not det.spans or not _has_code_cue(text):
+        return det
+    changed = False
+    out: list[Span] = []
+    for sp in det.spans:
+        if sp.kind in _PENALIZED:
+            new_score = max(0.0, sp.score - _PENALTY)
+            if new_score != sp.score:
+                out.append(
+                    Span(
+                        kind=sp.kind,
+                        start=sp.start,
+                        end=sp.end,
+                        score=new_score,
+                        text=sp.text,
+                    )
+                )
+                changed = True
+                continue
+        out.append(sp)
+    if not changed:
+        return det
+    return Detection(spans=tuple(out), degraded=det.degraded)

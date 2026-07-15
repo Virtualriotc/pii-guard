@@ -1,0 +1,12 @@
+# Documented Claude Code side-channel killswitch (meta-plan §2.4).
+NONESSENTIAL_TRAFFIC_ENV = "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+TELEMETRY_ENV = "CLAUDE_CODE_ENABLE_TELEMETRY"
+BASE_URL_ENV = "ANTHROPIC_BASE_URL"
+
+# OS-default managed-settings (system policy) locations.
+DEFAULT_MANAGED_SETTINGS_PATHS = (
+    "/Library/Application Support/ClaudeCode/managed-settings.json",  # macOS
+    "/etc/claude-code/managed-settings.json",  # Linux / WSL
+)
+
+_LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})

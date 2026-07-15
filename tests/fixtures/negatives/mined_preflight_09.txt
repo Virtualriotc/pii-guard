@@ -1,0 +1,7 @@
+def check_live(config: Config) -> PreflightResult:
+    """Thin wrapper: snapshot the real env + OS-default managed-settings paths."""
+    return check(
+        env=dict(os.environ),
+        config=config,
+        managed_settings_paths=list(DEFAULT_MANAGED_SETTINGS_PATHS),
+    )

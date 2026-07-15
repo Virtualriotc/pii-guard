@@ -1,0 +1,2 @@
+def _is_protocol_enum_value(key: str | None, value: object) -> bool:
+    """True iff `value` under `key` is EXACTLY a known protocol discriminator enum.

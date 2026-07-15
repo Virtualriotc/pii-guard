@@ -1,0 +1,7 @@
+def _rebuild(body_json: dict, image_to_block: Callable[[dict], dict]) -> dict:
+    """Return a copy of body with EVERY image block (anywhere) swapped.
+
+    Recurses the whole tree so an image nested in a tool_result content array is
+    replaced too. Guarantees no image block (and thus no base64 `data`) survives
+    in the returned tree — closing the nested-image bypass (CRITICAL #3).
+    """

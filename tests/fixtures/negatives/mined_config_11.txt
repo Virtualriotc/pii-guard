@@ -1,0 +1,16 @@
+# Credentials always hard-block. Open-class (low-precision NER) hard-blocks ONLY
+# in `strict`; in the default `standard` preset they are masked, not blocked.
+_DEFAULT_BLOCK_KINDS = ("SECRET", "PERSON", "LOCATION", "ORG", "ADDRESS")
+
+@dataclass(frozen=True)
+class Config:
+    # --- server / upstream ---
+    port: int = 8787
+    upstream: str = "https://api.anthropic.com"
+
+    # --- images (onboarding sets these) ---
+    mask_images: bool = False
+    images_when_off: str = "block"  # "block" | "allow_log"
+
+    # --- language ---
+    language: str = "de"

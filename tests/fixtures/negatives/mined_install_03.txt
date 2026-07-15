@@ -1,0 +1,21 @@
+    def _transform(body: bytes, ctx: dict) -> ProxyDecision:
+        try:
+            raw_sid = ctx.get("session_key")
+            if raw_sid is None:
+                return ProxyDecision(
+                    action="block",
+                    masked_body=None,
+                    reason="blocked: no session id (fail-closed)",
+                    counts={},
+                )
+            # ctx carries the raw session-id bytes; derive the real HMAC key here.
+            session_id = raw_sid.decode("utf-8") if isinstance(raw_sid, bytes) else str(raw_sid)
+            session_key = session_key_for(session_id)
+            return redact_json(body, engine, _masker, session_key, config)
+        except Exception:
+            return ProxyDecision(
+                action="block",
+                masked_body=None,
+                reason="blocked: transformer error (fail-closed)",
+                counts={},
+            )

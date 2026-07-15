@@ -1,0 +1,12 @@
+from .contract import Detection, EntityKind, MaskResult, SECRET_KINDS, Span
+
+_LABEL_CHARS = 6  # base32 chars of digest -> ~30 bits, ample for per-session uniqueness
+
+def _canonical(value: str) -> bytes:
+    """Canonicalize a value before hashing so trivial variants coreference.
+
+    Kept deliberately light: strip surrounding whitespace only. Aggressive
+    normalization (casefold, digit-stripping) risks collapsing distinct values,
+    so we do not do it here.
+    """
+    return value.strip().encode("utf-8")

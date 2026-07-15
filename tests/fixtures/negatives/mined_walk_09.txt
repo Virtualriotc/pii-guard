@@ -1,0 +1,19 @@
+# Protocol-noise patterns: a detection span whose text EXACTLY matches one of
+# these is opaque scaffolding, not PII, and is DROPPED before it can force a
+# block. Kept deliberately tight (full-string match, no substrings) so a real
+# email/IBAN/name that merely sits under `id`/`model` is NOT suppressed.
+#
+# MEDIUM F: the model-id patterns REQUIRE a version DIGIT in the suffix, so a real
+# hyphenated human name (`Claude-Michel`, `Gpt-Rene` — no digit) is NOT suppressed
+# while every actual model id (`claude-opus-4-8`, `claude-sonnet-4-5`, `gpt-4o`)
+# still matches (a model id always carries a version number).
+_PROTOCOL_NOISE_RES = (
+    re.compile(r"^(?:msg|toolu|tool|req)_[A-Za-z0-9]+$"),  # opaque Anthropic ids
+    re.compile(r"^claude[-.][\w.-]*\d[\w.-]*$", re.IGNORECASE),  # claude model ids (versioned)
+    re.compile(r"^gpt[-.][\w.-]*\d[\w.-]*$", re.IGNORECASE),  # gpt model ids (versioned)
+    re.compile(
+        r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+        r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    ),  # RFC-4122 UUID
+)
+_ROLE_ENUMS = frozenset({"user", "assistant", "system", "tool"})

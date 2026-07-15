@@ -1,0 +1,16 @@
+    path.parent.mkdir(parents=True, exist_ok=True)
+    secret = os.urandom(_SECRET_BYTES)
+    # Exclusive create with 0600 so a concurrent creator can't be clobbered and
+    # the secret is never briefly world-readable.
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError:
+        # A concurrent process won the race — read its secret instead.
+        return path.read_bytes()
+    try:
+        os.write(fd, secret)
+    finally:
+        os.close(fd)
+    # Enforce mode even if a restrictive umask or prior mask altered it.
+    os.chmod(path, 0o600)
+    return secret

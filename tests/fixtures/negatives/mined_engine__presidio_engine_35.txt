@@ -1,0 +1,8 @@
+    ordered = sorted(spans, key=sort_key)
+    kept: list[Span] = []
+    for s in ordered:
+        overlaps = any(s.start < k.end and k.start < s.end for k in kept)
+        if not overlaps:
+            kept.append(s)
+    kept.sort(key=lambda s: s.start)
+    return kept

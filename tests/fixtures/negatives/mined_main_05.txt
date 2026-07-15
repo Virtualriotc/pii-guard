@@ -1,0 +1,8 @@
+    # Replace the fail-closed default transformer with the real composed guard.
+    set_request_transformer(build_transformer(engine, config))
+
+    # Blocking. Loopback-only bind is a hard invariant enforced inside run_proxy.
+    run_proxy(config)
+
+if __name__ == "__main__":
+    main()

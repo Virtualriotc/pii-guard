@@ -1,0 +1,10 @@
+def _cmd_init(args: argparse.Namespace) -> int:
+    return run_init(enable_image_ocr=bool(getattr(args, "enable_image_ocr", False)))
+
+def _cmd_status(args: argparse.Namespace) -> int:
+    """Show the effective posture (config path, mode, audit-log location).
+
+    Stateless: there is no pending/allow store to summarize (blocks are terminal).
+    """
+    from . import audit
+    from .config import DEFAULT_CONFIG_PATH, load_config

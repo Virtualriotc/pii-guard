@@ -1,0 +1,17 @@
+    RECALL FIX (CRITICAL A/B): a real name can be joined by `.`/`_` or embedded in
+    a path (`Klara.Vogelsang`, `klara_vogelsang`, `/home/Erika.Mustermann/`), so
+    it matches the dotted-identifier or path regex. But a NAME's segments are
+    Title/Upper-case words (no digits, no CamelCase), OR — for a fully-lowercase
+    snake token like `klara_vogelsang` that is char-identical to a code var — words
+    the NAME GAZETTEER recognizes. We exempt a span from structural suppression
+    when EVERY alphabetic segment is name-shaped (Title/all-caps) OR every segment
+    is a KNOWN gazetteer name. A lowercase segment that is NOT a known name (e.g.
+    `set_defaults`, `site`) makes it code -> droppable. Bias: when in doubt this
+    returns True (keep -> block), because a missed name is the worst error.
+    """
+    segs = [s for s in _SEGMENT_SPLIT_RE.split(text.strip()) if s]
+    if not segs:
+        return False
+    # local import: gazetteer imports contract only; no cycle, but keep it lazy so
+    # a name-list swap doesn't force a structural_filter reload.
+    from pii_guard.engine.gazetteer import is_known_name

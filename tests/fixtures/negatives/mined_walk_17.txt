@@ -1,0 +1,2 @@
+class _Aggregator:
+    """Collects value-free signals while the walk mutates string nodes in place."""

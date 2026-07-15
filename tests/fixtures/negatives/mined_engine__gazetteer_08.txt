@@ -1,0 +1,10 @@
+    # Product / model / library / role names a noisy NER scores as PERSON/ORG.
+    products = {
+        "claude", "gpt", "gemini", "llama", "mistral", "openai", "anthropic",
+        "gliner", "presidio", "spacy", "python", "pytest", "torch", "pytorch",
+        "transformers", "huggingface", "aiohttp", "json", "toml", "regex",
+        "code", "user", "assistant", "system", "human", "model", "agent",
+        "proxy", "engine", "masker", "walk", "policy", "config", "session",
+        "guard", "nonce", "caller", "allowlist", "gazetteer",
+    }
+    deny.update(products)

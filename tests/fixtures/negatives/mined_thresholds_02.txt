@@ -1,0 +1,7 @@
+Recall guardrail: every floor is <= the lowest observed real-fixture score for
+that kind, so no lever here can drop a true positive.
+"""
+
+from __future__ import annotations
+
+from pii_guard.contract import Detection, EntityKind, Span

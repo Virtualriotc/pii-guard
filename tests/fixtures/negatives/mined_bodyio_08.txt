@@ -1,0 +1,10 @@
+    try:
+        return _run(wbits)
+    except BadEncoding:
+        # deflate: some servers send raw (headerless) deflate. Retry once.
+        if encoding == "deflate":
+            return _run(_RAW_DEFLATE_WBITS)
+        raise
+
+async def read_body_safe(request: _RequestLike, cfg: Config) -> bytes:
+    """Read + decode a request body within all configured safety caps.

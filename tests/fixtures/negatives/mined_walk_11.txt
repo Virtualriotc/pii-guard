@@ -1,0 +1,15 @@
+def _strip_protocol_noise(det: Detection) -> Detection:
+    """Drop detection spans whose text is exactly a protocol token.
+
+    A SECRET span is NEVER dropped (a credential shaped like a token must still
+    block — fail closed). Only benign open-class/structured misreads of pure
+    scaffolding are removed.
+    """
+    kept = tuple(
+        sp
+        for sp in det.spans
+        if sp.kind is EntityKind.SECRET or not _is_protocol_noise(sp.text)
+    )
+    if len(kept) == len(det.spans):
+        return det
+    return Detection(spans=kept)

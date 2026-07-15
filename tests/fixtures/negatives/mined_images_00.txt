@@ -1,0 +1,8 @@
+"""W5 image policy — the raw image is NEVER forwarded once we mask (§4.4).
+
+Claude Code sends images as base64 blocks inside a message's `content` list:
+
+    {"type": "image",
+     "source": {"type": "base64", "media_type": "image/png", "data": "<b64>"}}
+
+Regex cannot read a picture, so an image is an opaque PII channel. Policy:

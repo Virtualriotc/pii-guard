@@ -1,0 +1,8 @@
+  Layer 2  German NER for PERSON / LOCATION / ORG via GLiNER
+           (urchade/gliner_multi_pii-v1, mDeBERTa backbone, Apache-2.0). Runs
+           fully offline (HF_HUB_OFFLINE / TRANSFORMERS_OFFLINE). Recall-tuned
+           for PERSON via a low threshold. If GLiNER is unavailable, falls back
+           to spaCy de_core_news_lg with a logged TODO (never blocks).
+
+  Layer 3  Secrets -> EntityKind.SECRET (secrets.py: prefix recognizers +
+           Shannon entropy). False-negative-weighted.

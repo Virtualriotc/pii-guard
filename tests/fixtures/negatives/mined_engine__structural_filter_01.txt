@@ -1,0 +1,4 @@
+This GENERALIZES and subsumes the ad-hoc `walk._is_protocol_noise` (msg_/toolu_/
+claude-/gpt-/UUID/role): every one of those is now a structural token, matched
+here on overlap rather than full-string, so a longer noisy span that merely
+CONTAINS such a token is also caught.

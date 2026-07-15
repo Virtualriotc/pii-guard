@@ -1,0 +1,15 @@
+        out: list[Span] = []
+        for base, ents in zip(offsets, batched):
+            for e in ents:
+                kind = _GLINER_LABEL_MAP.get(e["label"])
+                if kind is None:
+                    continue
+                score = float(e["score"])
+                # PERSON keeps the low threshold; LOCATION/ORG need a bit more.
+                if kind is not EntityKind.PERSON and score < _GLINER_THRESHOLD:
+                    continue
+                start, end = base + int(e["start"]), base + int(e["end"])
+                out.append(
+                    Span(kind=kind, start=start, end=end, score=score, text=text[start:end])
+                )
+        return out, False

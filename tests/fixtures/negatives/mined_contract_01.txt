@@ -1,0 +1,19 @@
+class EntityKind(str, Enum):
+    # open-class -> mask & continue
+    PERSON = "PERSON"
+    LOCATION = "LOCATION"
+    ORG = "ORG"
+    EMAIL = "EMAIL"
+    PHONE = "PHONE"
+    IBAN = "IBAN"
+    CREDIT_CARD = "CREDIT_CARD"
+    DE_TAX_ID = "DE_TAX_ID"
+    DE_VAT_ID = "DE_VAT_ID"
+    DE_ID_CARD = "DE_ID_CARD"
+    DE_PLZ = "DE_PLZ"
+    ADDRESS = "ADDRESS"
+    BIC = "BIC"
+    # credentials -> HARD BLOCK
+    SECRET = "SECRET"
+
+SECRET_KINDS = frozenset({EntityKind.SECRET})

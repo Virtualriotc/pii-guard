@@ -1,0 +1,11 @@
+    Fail-closed: any parse error / unexpected shape / exception -> block.
+    """
+    try:
+        parsed = json.loads(body.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError, ValueError):
+        return ProxyDecision(
+            action="block",
+            masked_body=None,
+            reason="blocked: request body is not valid JSON (fail-closed)",
+            counts={},
+        )

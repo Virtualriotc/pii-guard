@@ -1,0 +1,11 @@
+    if method == "POST":
+        if path in MASK_POST_PATHS:
+            return RouteAction.MASK
+        # Any other POST that carries a body -> fail closed.
+        if has_body:
+            return RouteAction.BLOCK
+        # A bodiless POST to an unknown path is still not allowlisted -> block.
+        return RouteAction.BLOCK
+
+    # PUT/DELETE/PATCH/etc. -> not allowlisted -> block.
+    return RouteAction.BLOCK

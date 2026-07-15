@@ -1,0 +1,9 @@
+    # 2. Kind-based block (mode-dependent set).
+    blockers = _block_kinds(config)
+    hit = sorted((k for k in signals.kinds if k in blockers), key=lambda k: k.value)
+    if hit:
+        names = ",".join(k.value for k in hit)
+        return PolicyDecision("block", f"blocked: {names} present (request-level)")
+
+    # 3. Otherwise everything remaining is deterministic mask-class -> forward.
+    return PolicyDecision("forward", None)

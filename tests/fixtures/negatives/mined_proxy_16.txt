@@ -1,0 +1,16 @@
+    timeout = aiohttp.ClientTimeout(total=None, sock_connect=30, sock_read=None)
+    # auto_decompress=True: aiohttp decodes the upstream response body, so we
+    # re-stream identity bytes. `content-encoding`/`content-length` are stripped
+    # as hop-by-hop below, which is only correct for an identity body. (Forwarding
+    # still-compressed bytes with the encoding header stripped garbles the client.)
+    async with aiohttp.ClientSession(timeout=timeout, auto_decompress=True) as sess:
+        try:
+            up = await sess.request(
+                method,
+                url,
+                headers=headers,
+                data=body if body is not None else None,
+                allow_redirects=False,  # never auto-follow (no auth-carrying redirects)
+            )
+        except aiohttp.ClientError:
+            return _block_response("blocked: upstream request failed", status=502)

@@ -1,0 +1,7 @@
+# GLiNER's window is 384 tokens; text longer than that is SILENTLY TRUNCATED by
+# the model (recall loss on long tool-result payloads). We chunk on whitespace
+# well under the window and run all chunks in ONE batched forward pass, then map
+# each chunk's spans back to absolute offsets. Overlap catches names straddling
+# a chunk boundary; duplicates are collapsed by the overlap resolver.
+_GLINER_CHUNK_CHARS = 1300  # ~300-360 mDeBERTa tokens for German prose (< 384 window)
+_GLINER_CHUNK_OVERLAP = 80  # chars of overlap between adjacent chunks

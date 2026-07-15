@@ -1,0 +1,6 @@
+@dataclass(frozen=True)
+class PreflightResult:
+    """Outcome of the side-channel gate. `ok=False` blocks "protected" status."""
+
+    ok: bool
+    reasons: list[str] = field(default_factory=list)  # empty when ok

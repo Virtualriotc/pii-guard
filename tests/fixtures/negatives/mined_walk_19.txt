@@ -1,0 +1,11 @@
+    def _detect(self, text: str) -> Detection:
+        """Run the engine and record any degraded state (HIGH #5, fail closed).
+
+        A degraded detection means the scan was INCOMPLETE (a recognizer threw or
+        the NER backend was unavailable) — policy blocks so we never forward on a
+        half-run detector.
+        """
+        det = self.engine.detect(text, self.config.language)
+        if det.degraded:
+            self.degraded = True
+        return det

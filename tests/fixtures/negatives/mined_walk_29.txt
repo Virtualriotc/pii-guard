@@ -1,0 +1,11 @@
+        # dotenv (KEY=value lines) -> key-name rule on each key.
+        lines = [ln for ln in text.splitlines() if ln.strip()]
+        if lines and all(_DOTENV_LINE_RE.match(ln.strip()) for ln in lines):
+            for ln in lines:
+                key = ln.split("=", 1)[0].strip().lower()
+                if key in _SECRET_KEY_NAMES:
+                    self.key_name_secret = True
+            return
+
+        # CSV / TSV -> bulk record count if it carries PII across rows.
+        self._count_bulk_delimited(text)

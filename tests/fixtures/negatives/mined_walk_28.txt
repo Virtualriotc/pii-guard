@@ -1,0 +1,14 @@
+    def _subscan(self, text: str) -> None:
+        """Detect key-name secrets and bulk records inside serialized strings."""
+        stripped = text.strip()
+
+        # JSON-in-a-string.
+        if stripped[:1] in "{[":
+            try:
+                sub = json.loads(stripped)
+            except (json.JSONDecodeError, ValueError):
+                sub = None
+            if sub is not None:
+                self._scan_parsed(sub)
+                self._count_bulk_json(sub)
+                return

@@ -1,0 +1,9 @@
+# Query keys allowed to be forwarded upstream on MASK paths. Everything else in
+# the query string is dropped, so it can never become an unmasked byte channel
+# (only the API-required `?beta=true` survives). Verified in the W-1 spike.
+FORWARD_QUERY_ALLOWLIST = frozenset({"beta"})
+
+class RouteAction(str, Enum):
+    MASK = "mask"  # POST body must go through the transformer
+    PASSTHROUGH = "passthrough"  # forward as-is (no body, no PII)
+    BLOCK = "block"  # fail closed

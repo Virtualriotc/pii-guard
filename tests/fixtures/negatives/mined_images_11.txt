@@ -1,0 +1,13 @@
+    if not config.mask_images:
+        if config.images_when_off == "allow_log":
+            # User accepted the risk: forward pixels unchanged, flag for audit.
+            return ImageDecision(
+                action="forward",
+                new_body_json=body_json,
+                flagged=True,
+                image_count=n,
+            )
+        # Default / any other value -> fail closed, block the request.
+        return _block_decision(
+            f"blocked: {n} image block(s) present and image masking is off", n
+        )

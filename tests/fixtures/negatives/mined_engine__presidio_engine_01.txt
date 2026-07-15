@@ -1,0 +1,7 @@
+  Layer 1  Structured + checksummed regex (Presidio PatternRecognizers, run
+           directly with nlp_artifacts=None — no spaCy pipeline needed):
+             IBAN (mod-97), CREDIT_CARD (Luhn), DE_TAX_ID (ISO 7064 MOD 11,10),
+             EMAIL, PHONE, plus pattern/context-only DE_VAT_ID / DE_ID_CARD /
+             DE_PLZ / BIC / ADDRESS.
+           Checksum-INVALID values are rejected by the recognizer's
+           validate_result(), so they never surface as their structured kind.

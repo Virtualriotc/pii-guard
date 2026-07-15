@@ -1,0 +1,8 @@
+    def writer(key: str, value: str) -> None:
+        # Set this process's env (so the same-process preflight is meaningful),
+        # or defer to an injected writer in tests; always record for (c) below.
+        if env_writer is not None:
+            env_writer(key, value)
+        else:
+            os.environ[key] = value
+        exports[key] = value

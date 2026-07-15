@@ -1,0 +1,12 @@
+        # Stream the response through UNCHANGED (no un-masking, no buffering).
+        resp = web.StreamResponse(status=up.status)
+        for name, value in up.headers.items():
+            if name.lower() in _HOP_BY_HOP:
+                continue
+            resp.headers[name] = value
+        await resp.prepare(request)
+        async for chunk in up.content.iter_any():
+            await resp.write(chunk)
+        await resp.write_eof()
+        up.release()
+        return resp

@@ -1,0 +1,12 @@
+async def _forward(
+    request: web.Request,
+    cfg: Config,
+    method: str,
+    path: str,
+    body: bytes | None,
+    query_string: str,
+) -> web.StreamResponse:
+    """Forward to the allowlisted upstream and stream the response back unchanged.
+
+    No redirects are followed. If the upstream tries to redirect and we would be
+    carrying auth, we BLOCK rather than re-send credentials elsewhere.

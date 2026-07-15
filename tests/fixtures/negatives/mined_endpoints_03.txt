@@ -1,0 +1,7 @@
+def classify(method: str, path: str, has_query: bool, has_body: bool) -> RouteAction:
+    """Decide what to do with a request based ONLY on method + path (+ shape).
+
+    Query values are never inspected; only whether any query key exists.
+    Body values are never inspected here; only whether a body exists.
+    """
+    method = method.upper()

@@ -1,0 +1,2 @@
+# Backwards-compatible private alias (older call sites).
+_block_kinds = block_kinds_for

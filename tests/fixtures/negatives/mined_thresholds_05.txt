@@ -1,0 +1,11 @@
+def threshold_for(
+    kind: EntityKind, thresholds: dict[EntityKind, float] | None = None
+) -> float:
+    """The score floor for `kind` (0.0 if unknown → never dropped)."""
+    table = thresholds or DEFAULT_THRESHOLDS
+    return table.get(kind, 0.0)
+
+def apply_thresholds(
+    det: Detection, thresholds: dict[EntityKind, float] | None = None
+) -> Detection:
+    """Drop spans below their kind's floor. SECRET always survives (floor 0.0).

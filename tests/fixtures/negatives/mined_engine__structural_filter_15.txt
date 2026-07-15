@@ -1,0 +1,8 @@
+    RESIDUAL-LEAK FIX (confidence gate): a NOVEL all-lowercase snake/dotted name
+    (`erik_donner`, `nadia.quinteros`) is shape-identical to a code identifier
+    (`set_defaults`) — neither Title-case nor gazetteer-known — so shape alone
+    cannot tell them apart; only GLiNER's score can. A span overlapping ONLY an
+    IDENTIFIER pattern (not an unambiguous UUID/hex/base64/URL/path) is therefore
+    dropped ONLY when its score < STRUCTURAL_KEEP_THRESHOLD; at/above it the span
+    SURVIVES (blocks in strict). A span overlapping an UNAMBIGUOUS pattern is
+    provably non-name and drops regardless of score.

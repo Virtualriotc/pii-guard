@@ -1,0 +1,10 @@
+# Builtin/keyword tokens that COLLIDE with a real name and MUST NOT be denied
+# (CRITICAL C). `max` -> Max, `list` -> List (surname). Any lowercased builtin or
+# keyword equal to one of these is excluded from the deny-list at build time. This
+# is belt-and-suspenders: `is_denied` also refuses to deny any known-gazetteer
+# name, so even a name absent from this set but present in the gazetteer survives.
+_NAME_COLLIDING_TOKENS = frozenset(
+    {"max", "min", "list", "sum", "id", "type", "map", "set", "dir", "hash",
+     "bernhard", "nils", "tim", "ida", "sommer", "winter", "berg", "stein",
+     "maximilian"}
+)

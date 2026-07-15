@@ -1,0 +1,12 @@
+The name gazetteer prefers `names-dataset` (Germany filter, MIT) if present +
+enabled, else a small bundled list. The BOOST is low-value, so we default to the
+bundled list to keep the warm engine load fast; the dataset is opt-in.
+"""
+
+from __future__ import annotations
+
+import builtins
+import keyword
+import re
+
+from pii_guard.contract import Detection, EntityKind, Span

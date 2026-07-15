@@ -1,0 +1,18 @@
+def _block_decision(reason: str, image_count: int) -> ImageDecision:
+    return ImageDecision(
+        action="block", new_body_json=None, reason=reason, image_count=image_count
+    )
+
+def handle_image_blocks(
+    body_json: dict,
+    config,
+    ocr_fn: OcrFn | None = None,
+    mask_fn: MaskFn | None = None,
+) -> ImageDecision:
+    """Apply the image policy to a parsed request body.
+
+    Pure function: does not mutate `body_json` on the replace path (works on a
+    shallow-then-targeted copy). Returns an `ImageDecision`.
+    """
+    images = _find_image_blocks(body_json)
+    n = len(images)

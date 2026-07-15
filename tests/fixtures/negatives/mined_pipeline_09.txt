@@ -1,0 +1,6 @@
+            # -- (b) image policy. No OCR backend is wired yet, so mask_images=true
+            #    fail-closes to block inside handle_image_blocks (ocr_fn=None).
+            img = images.handle_image_blocks(parsed, config)
+            if img.action == "block":
+                decision = _block(img.reason or "blocked: image policy (fail-closed)")
+                return decision

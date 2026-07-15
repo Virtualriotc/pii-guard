@@ -1,0 +1,13 @@
+    Used only to BOOST (and to exempt from structural suppression) — never to gate.
+    A False result must never drop a span.
+    """
+    for tok in text.split():
+        if _GAZ.contains(tok):
+            return True
+        segs = [s for s in _NAME_JOINER_RE.split(tok) if s]
+        if len(segs) >= 2 and all(_GAZ.contains(s) for s in segs):
+            return True
+    return False
+
+def boost_names(det: Detection) -> Detection:
+    """Raise the score of PERSON spans that are known German names.

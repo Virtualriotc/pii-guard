@@ -1,0 +1,7 @@
+        # An oversized single node carrying ANY PII -> high-risk (strict blocks).
+        oversized = (
+            bool(det.spans)
+            and len(text.encode("utf-8")) >= self.config.high_risk_min_bytes
+        )
+        if oversized:
+            self.high_risk_bytes = True

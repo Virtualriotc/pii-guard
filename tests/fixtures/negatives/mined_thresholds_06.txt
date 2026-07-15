@@ -1,0 +1,13 @@
+    Preserves `degraded` (fail-closed state must not be lost by this filter).
+    """
+    if not det.spans:
+        return det
+    table = thresholds or DEFAULT_THRESHOLDS
+    kept = tuple(
+        sp
+        for sp in det.spans
+        if sp.kind is EntityKind.SECRET or sp.score >= table.get(sp.kind, 0.0)
+    )
+    if len(kept) == len(det.spans):
+        return det
+    return Detection(spans=kept, degraded=det.degraded)

@@ -1,0 +1,58 @@
+    `key` is the dict key the current node sits under (used for key-name rules
+    on non-string values, e.g. `"password": 12345`). `top_level` is True only for
+    the request body's outermost object, where the STATIC `system`/`tools`
+    branches are skipped (by position) unless config re-enables them.
+    """
+    if isinstance(node, dict):
+        out: dict[str, Any] = {}
+        for k, v in node.items():
+            # Skip the top-level `system` / `tools` branches (position-only): they
+            # are static scaffolding, not PII ingress, and scanning them nukes real
+            # traffic on false positives. Pass them through VERBATIM. A nested field
+            # named `system`/`tools` deeper in the tree is NOT skipped (top_level is
+            # False there) — so tool/MCP data cannot hide PII behind those names.
+            if top_level and isinstance(k, str) and k in _TOP_LEVEL_SCAN_FLAG:
+                if not getattr(agg.config, _TOP_LEVEL_SCAN_FLAG[k], False):
+                    out[k] = v
+                    continue
+            # Top-level numeric API params (max_tokens/temperature/…) are protocol
+            # scalars, never PII. Pass a numeric value through verbatim so a
+            # low-precision numeric recognizer can't stringify it and 400 the API.
+            # Position-scoped: a same-named key inside message/tool DATA is NOT here
+            # (top_level is False) and is still scanned.
+            if (
+                top_level
+                and isinstance(k, str)
+                and k in _TOP_LEVEL_NUMERIC_PARAMS
+                and isinstance(v, (int, float))
+                and not isinstance(v, bool)
+            ):
+                out[k] = v
+                continue
+            if isinstance(k, str) and k.strip().lower() in _SECRET_KEY_NAMES:
+                agg.key_name_secret = True
+            out[k] = _walk_and_mask(v, agg, key=k if isinstance(k, str) else None)
+        return out
+    if isinstance(node, list):
+        return [_walk_and_mask(v, agg, key=key) for v in node]
+    if isinstance(node, str):
+        # A value under role/type/media_type passes through unscanned ONLY when it
+        # is EXACTLY a known protocol enum (CRITICAL D — no longer a blanket
+        # skip-by-key that leaked PII under nested fields named `type`). EVERYTHING
+        # else — id/model/name/content/text/input, a NON-enum value under a
+        # protocol key, and any unknown key — is scanned (fail-safe default). NER
+        # false positives on opaque tokens are suppressed by `_strip_protocol_noise`.
+        if _is_protocol_enum_value(key, node):
+            return node
+        return agg.mask_string(node, source=key)
+    # Non-string scalars: bool is never PII (a JSON boolean) -> pass through.
+    # int/float are stringified + scanned (CRITICAL #2) so numeric tax ids /
+    # cards / phones can't slip through as JSON numbers. Protocol-enum keys are
+    # skipped for parity with strings.
+    if isinstance(node, bool):
+        return node
+    if isinstance(node, (int, float)):
+        # Numeric values are never protocol enums (which are strings) -> always
+        # scanned (CRITICAL D: no blanket skip-by-key for numeric role/type either).
+        return agg.mask_scalar(node, source=key)
+    return node

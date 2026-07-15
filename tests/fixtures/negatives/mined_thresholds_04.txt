@@ -1,0 +1,17 @@
+# Structural filter score gate (W8 residual leak fix). An OPEN-CLASS span that
+# overlaps ONLY a dotted/snake/hyphen IDENTIFIER pattern (NOT a UUID/long-hex/
+# base64/URL/path — those are provably non-name and drop regardless of score) is
+# dropped ONLY when its GLiNER score is below this floor; at/above it, the span
+# SURVIVES (blocks in strict). A real name and a code identifier are char-identical
+# (`klara_vogelsang` vs `set_defaults`); only the model's score separates them.
+#
+# Calibrated on the REAL GLiNER engine (docs/precision-report.md). Observed:
+#   * novel lowercase snake/dotted NAMES score 0.89-0.99 (min `erik_donner` 0.891)
+#   * code-identifier FPs overlapping the identifier pattern range 0.32-0.95 —
+#     there is NO clean separation (e.g. `EntityKind.PERSON` 0.93, `presidio_
+#     analyzer` 0.87 sit inside the name band).
+# Per the task's "no clean separation -> default to RECALL" directive we pick the
+# LOWEST floor that keeps EVERY observed name shape: 0.85 (keeps `erik_donner`
+# 0.891). Cost: +3 FP spans across 336 clean docs vs the old always-drop filter
+# (the code FPs already-in-band). Lower FP than raising the floor and losing names.
+STRUCTURAL_KEEP_THRESHOLD: float = 0.85

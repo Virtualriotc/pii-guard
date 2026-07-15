@@ -1,0 +1,16 @@
+  1. walk EVERY string node (system text, messages[].content text,
+     tool_use.input values, tool_result.content, nested arbitrarily);
+  2. run the engine + masker on each string's literal text (this alone catches an
+     IBAN/email/secret that appears verbatim inside a JSON-in-a-string, because
+     `json.loads` already unescaped it into a plain Python string we scan);
+  3. ADDITIONALLY sub-parse strings that look like JSON / dotenv / CSV /
+     URL-query and recurse, so we can (a) apply key-name rules to keys that only
+     exist inside the sub-document, and (b) count bulk records;
+  4. apply KEY-NAME rules: a value under `client_secret` / `password` / `token` /
+     `api_key` is treated as a secret regardless of its shape -> BLOCK;
+  5. decode+scan base64 blobs within caps; a blob decoding to PII -> mark
+     `base64_pii` (policy blocks it). Non-UTF-8 bytes are bounded-decompressed
+     (gzip/zlib, #7) and scanned; if still unscannable -> `base64_binary` block.
+     Never forward the encoded PII raw;
+  6. hand the aggregated, value-free signals to `policy.decide`. If FORWARD,
+     rebuild the JSON with masked strings and re-serialize.

@@ -1,0 +1,2 @@
+    def _scan_base64(self, text: str, is_image_data: bool = False) -> None:
+        """Decode base64 blobs (within caps) and scan; PII inside -> base64_pii.

@@ -1,0 +1,12 @@
+The transformer signature matches the proxy contract exactly:
+    fn(body: bytes, ctx: dict) -> ProxyDecision
+    ctx keys: {"path", "method", "session_key", "query_keys"}
+
+Note: the proxy already surfaces a best-effort `session_key` in ctx as the raw
+session-id bytes. We RE-DERIVE the HMAC session key here from those bytes so that
+labels are stable and stateless (session.py owns the derivation).
+"""
+
+from __future__ import annotations
+
+from typing import Callable

@@ -1,0 +1,5 @@
+# --- base64 -> binary fail-closed threshold ---
+# A magic-less base64/hex blob that decodes to non-UTF-8 bytes is blocked only
+# when it is large enough to plausibly hide content. Short decodes (git SHAs,
+# UUIDs, MD5s, base64 nonces) are forwarded, not blocked. Lower to tighten.
+max_binary_decode_bytes = 64

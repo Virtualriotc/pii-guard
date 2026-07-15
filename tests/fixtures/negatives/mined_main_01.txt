@@ -1,0 +1,9 @@
+  1. force offline model loading (HF_HUB_OFFLINE / TRANSFORMERS_OFFLINE) BEFORE
+     any transformers/gliner import can fire — the guard is local-only and must
+     never reach out to download a model at runtime;
+  2. load config (TOML at ~/.config/pii-guard/config.toml, else safe defaults);
+  3. construct `PresidioEngine(config.language)` — this WARMS the model at build
+     time (a dummy inference in __init__), so the first real request is fast;
+  4. install the composed request transformer (`pipeline.build_transformer`),
+     REPLACING the proxy's fail-closed default that blocks all inference;
+  5. run the loopback proxy (blocking).

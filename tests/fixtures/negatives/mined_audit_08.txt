@@ -1,0 +1,12 @@
+    entry = {
+        "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime()),
+        "endpoint": str(endpoint),
+        "action": str(action),
+        "counts_by_kind": _clean_counts(counts_by_kind),
+        "latency_ms": float(latency_ms),
+        "mode": str(mode),
+    }
+    # Belt-and-braces: never serialize a key outside the allowed set.
+    entry = {k: v for k, v in entry.items() if k in ALLOWED_FIELDS}
+
+    _append(audit_path, entry)

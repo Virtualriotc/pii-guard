@@ -1,0 +1,12 @@
+    def _warm(self) -> None:
+        """Prime every code path with a dummy inference (no real PII)."""
+        try:
+            self.detect("Warmlauf Test 123", language=self.language)
+        except Exception:  # pragma: no cover
+            log.exception("engine: warm-up inference failed")
+
+    # -- detection ----------------------------------------------------------
+
+    def detect(self, text: str, language: str = "de") -> Detection:
+        if not text:
+            return Detection(spans=())

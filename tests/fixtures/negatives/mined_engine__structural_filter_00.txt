@@ -1,0 +1,8 @@
+"""Structural pre-filter — drop open-class NER spans over code-shaped tokens.
+
+The highest-impact, deterministic precision lever (W8 Step 2). A noisy NER scores
+code identifiers, model ids, UUIDs, hex, base64, URLs, and filesystem paths as
+PERSON/ORG/LOCATION with high confidence — the dominant false-positive class in
+our own source (baseline: PERSON precision 0.024). None of those tokens are
+names; they are scaffolding. We detect them with tight regexes and DROP any
+OPEN-CLASS span that overlaps one.

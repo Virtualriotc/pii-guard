@@ -1,0 +1,7 @@
+  (a) parse the JSON body                    -> parse error => BLOCK (fail closed)
+  (b) images.handle_image_blocks(body, cfg)  -> "block" => BLOCK; "replaced"/
+      "forward" => continue with the (possibly image-stripped) body
+  (c) walk.redact_json(body, engine, masker, session_key, cfg)
+                                             -> the masked/blocked ProxyDecision
+  (d) audit.record(endpoint, action, counts_by_kind, latency_ms, mode)
+                                             -> TYPES + COUNTS only, never values

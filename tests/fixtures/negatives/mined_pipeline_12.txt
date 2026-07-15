@@ -1,0 +1,11 @@
+            # -- on a BLOCK: build the VALUE-FREE, informative block body for
+            #    Claude Code (types + counts + "not sent to API" + remedy). The
+            #    block is TERMINAL — there is no approve/review affordance.
+            if decision.action != "forward" and isinstance(ctx, dict):
+                ctx["block_body"] = blockmsg.build(decision)
+            return decision
+
+        except Exception:
+            # Absolute fail-closed backstop: never forward raw on any error.
+            decision = _block("blocked: pipeline error (fail-closed)")
+            return decision

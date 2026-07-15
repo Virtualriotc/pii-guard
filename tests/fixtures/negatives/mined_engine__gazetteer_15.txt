@@ -1,0 +1,22 @@
+# A small bundled German first/last name list — enough to exercise the boost with
+# no heavy dependency. `names-dataset` (Germany filter) supersedes this when
+# enabled. Deliberately small: the boost is a nudge, not a gate.
+_BUNDLED_NAMES = frozenset(
+    n.lower()
+    for n in (
+        # common German first names
+        "Michael", "Thomas", "Andreas", "Christian", "Stefan", "Peter", "Klaus",
+        "Wolfgang", "Jürgen", "Günter", "Nicole", "Sandra", "Sabine", "Petra",
+        "Claudia", "Klara", "Anna", "Maria", "Julia", "Katharina", "Bertram",
+        "Lukas", "Felix", "Hans", "Karl", "Frank", "Markus", "Martin",
+        # single-token first names that COLLIDE with a Python builtin/keyword and
+        # were being deny-suppressed (CRITICAL C): Max -> max(), etc. Listing them
+        # here (a) boosts them and (b) forces `is_denied` to never suppress them.
+        "Max", "Maximilian", "Bernhard", "Nils", "Tim", "Ida",
+        # common German surnames
+        "Müller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer", "Wagner",
+        "Becker", "Hoffmann", "Vogelsang", "Hufnagel", "Bauer", "Wolf", "Koch",
+        # surnames that collide with an English word / builtin (e.g. `List`).
+        "List", "Sommer", "Winter", "Berg", "Stein",
+    )
+)

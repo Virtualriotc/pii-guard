@@ -1,0 +1,19 @@
+    known = {f.name: f.type for f in fields(Config)}
+    # Fields that are tuple[str, ...] in the schema; TOML gives us a list.
+    _tuple_fields = {"block_kinds"}
+    kwargs: dict[str, object] = {}
+    for key, value in data.items():
+        if key not in known:
+            continue
+        if key in _tuple_fields:
+            kwargs[key] = tuple(str(v) for v in value)  # type: ignore[union-attr]
+            continue
+        # dataclass field .type is a string under `from __future__ annotations`;
+        # resolve the few primitive types we actually use.
+        ftype = {
+            "int": int,
+            "bool": bool,
+            "str": str,
+        }.get(known[key], str)
+        kwargs[key] = _coerce(ftype, value)
+    return Config(**kwargs)  # type: ignore[arg-type]

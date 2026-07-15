@@ -1,0 +1,2 @@
+    def _run_ner(self, text: str) -> tuple[list[Span], bool]:
+        """Run open-class NER. Returns (spans, degraded).

@@ -1,0 +1,8 @@
+def _find_image_blocks(body_json: dict) -> list[dict]:
+    """Return references to EVERY image block dict ANYWHERE in the tree.
+
+    Recurses the whole request (messages, tool_result content arrays, nested
+    structures) — not just direct messages[].content[]. This closes the bypass
+    where an image block nested inside a tool_result forwarded raw pixels.
+    """
+    images: list[dict] = []

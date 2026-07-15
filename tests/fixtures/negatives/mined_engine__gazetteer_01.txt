@@ -1,0 +1,7 @@
+  (a) DENY-list suppress — the highest-value word-level lever. An OPEN-CLASS span
+      (PERSON/LOCATION/ORG/ADDRESS) whose text EXACTLY matches a known non-PII
+      token is dropped. The list = Python `keyword.kwlist` + soft keywords +
+      builtins, common product / model / library names, and the harness's ranked
+      top FP tokens. Exact whole-span match (case-insensitive), so a real name
+      that merely CONTAINS a deny word ("Claudia" ⊅ "Claude", "Selfridge" ⊅
+      "self") is NOT suppressed.

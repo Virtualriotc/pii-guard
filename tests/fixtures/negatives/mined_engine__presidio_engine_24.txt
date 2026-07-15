@@ -1,0 +1,12 @@
+        ctx = self._torch.no_grad() if self._torch is not None else _nullctx()
+        with ctx, warnings.catch_warnings():
+            warnings.simplefilter("ignore", FutureWarning)
+            if len(texts) == 1:
+                return [
+                    self._gliner.predict_entities(
+                        texts[0], _GLINER_LABELS, threshold=_PERSON_THRESHOLD
+                    )
+                ]
+            return self._gliner.batch_predict_entities(
+                texts, _GLINER_LABELS, threshold=_PERSON_THRESHOLD
+            )

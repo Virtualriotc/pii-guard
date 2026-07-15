@@ -1,0 +1,14 @@
+    Prefer the verified `x-claude-code-session-id`; fall back to any `*session*`
+    header; else a per-connection random key. (The real HMAC session-key
+    derivation lives in W3's `session.py`; here we only surface a stable-ish id.)
+    """
+    sid = request.headers.get("x-claude-code-session-id")
+    if sid is None:
+        for name in request.headers:
+            if "session" in name.lower():
+                sid = request.headers.get(name)
+                break
+    if sid is None:
+        # Per-connection random fallback (never reused, never logged).
+        sid = secrets.token_hex(16)
+    return sid.encode("utf-8")

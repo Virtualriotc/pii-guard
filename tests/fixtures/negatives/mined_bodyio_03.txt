@@ -1,0 +1,11 @@
+# The expansion-RATIO cap is a bomb heuristic, not a size cap: small legit
+# payloads (repetitive JSON) routinely compress >50x while staying tiny. Only
+# apply the ratio cap once the expanded body is itself non-trivial, so we never
+# false-block a small request. The absolute `max_expanded_bytes` and the
+# depth/timeout caps ALWAYS apply regardless of size.
+_RATIO_GATE_BYTES = 1_000_000
+
+SUPPORTED_ENCODINGS = frozenset({"gzip", "x-gzip", "deflate", "identity"})
+
+class BodyTooLarge(Exception):
+    """Compressed or expanded size (or expansion ratio) exceeded a safety cap."""

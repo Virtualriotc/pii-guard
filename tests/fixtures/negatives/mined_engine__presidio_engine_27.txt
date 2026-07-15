@@ -1,0 +1,23 @@
+        W8 #6: a MOMENTARY NER glitch should not fail-closed-block a whole session.
+        On the first exception we run a bounded health-check; if it passes, we retry
+        the real inference ONCE. Only if the health-check fails OR the retry also
+        raises do we return `degraded=True` (persistent outage -> block, fail
+        closed). A recovered transient failure returns spans with degraded=False.
+        """
+        assert self._gliner is not None
+        chunks = _chunk(text, _GLINER_CHUNK_CHARS, _GLINER_CHUNK_OVERLAP)
+        offsets = [off for off, _ in chunks]
+        texts = [t for _, t in chunks]
+        try:
+            batched = self._gliner_infer(texts)
+        except Exception:
+            # Transient? Health-check the backend, then retry once.
+            log.warning("engine: GLiNER inference failed; health-check + 1 retry")
+            if not self._gliner_healthy():
+                log.exception("engine: GLiNER health-check failed -> degraded")
+                return [], True  # persistent outage: fail closed (block)
+            try:
+                batched = self._gliner_infer(texts)  # single retry
+            except Exception:
+                log.exception("engine: GLiNER retry failed -> degraded")
+                return [], True  # still failing: fail closed (block)

@@ -1,0 +1,11 @@
+    CRITICAL C recall fix: keywords + CURATED builtins (the blanket `dir(builtins)`
+    used to deny `max`/`list`/`min`/... which are real first names/surnames). We
+    subtract `_NAME_COLLIDING_TOKENS` from every source so a name never enters the
+    deny-list; `is_denied` layers a second guard (never deny a gazetteer name).
+    """
+    deny: set[str] = set()
+    deny.update(k.lower() for k in keyword.kwlist)
+    deny.update(k.lower() for k in keyword.softkwlist)
+    deny.update(name.lower() for name in dir(builtins))
+    # Never deny a builtin/keyword token that collides with a real name.
+    deny -= _NAME_COLLIDING_TOKENS

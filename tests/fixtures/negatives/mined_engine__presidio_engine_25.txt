@@ -1,0 +1,12 @@
+    def _gliner_healthy(self) -> bool:
+        """Bounded health-check: a tiny dummy inference to see if NER recovered.
+
+        Used ONLY after a transient inference failure, before the single retry.
+        Returns True iff the dummy inference runs without raising. Cheap (one very
+        short input). A False here means the backend is really down -> stay
+        degraded (fail closed)."""
+        try:
+            self._gliner_infer(["ok"])
+            return True
+        except Exception:
+            return False

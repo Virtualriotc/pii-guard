@@ -1,0 +1,12 @@
+# Only these open-class kinds are penalized (parity with the other levers).
+_PENALIZED = frozenset({EntityKind.PERSON, EntityKind.ORG})
+
+# Subtracted from a penalized span's score when a code cue is present. Sized so a
+# low-confidence FP (0.5–0.6) drops below the 0.5 PERSON floor, while a real name
+# (~0.998) stays comfortably above it. Do NOT raise this past ~0.4 without
+# re-checking that real names still clear the floor (a leak otherwise).
+_PENALTY = 0.25
+
+_CUE_RE = re.compile(
+    r"\b(?:" + "|".join(re.escape(c) for c in CODE_CUES) + r")\b", re.IGNORECASE
+)

@@ -1,0 +1,4 @@
+    kept = tuple(sp for sp in det.spans if not is_droppable(sp))
+    if len(kept) == len(det.spans):
+        return det
+    return Detection(spans=kept, degraded=det.degraded)

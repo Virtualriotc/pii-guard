@@ -1,0 +1,14 @@
+Secrets are never masked — a SECRET span forces `MaskResult(blocked=True)` with a
+reason that names the TYPE + character offset and carries NO raw value.
+
+Masking replaces spans in the text right-to-left so earlier offsets stay valid.
+Overlapping spans (a rare detector artifact) are resolved by dropping the
+later-starting overlapper; this never leaks because any dropped span's text is a
+subset of an already-masked region only when fully contained — see `_dedupe`.
+"""
+
+from __future__ import annotations
+
+import base64
+import hmac
+from hashlib import sha256

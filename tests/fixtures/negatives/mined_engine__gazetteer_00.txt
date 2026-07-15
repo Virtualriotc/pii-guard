@@ -1,0 +1,3 @@
+"""Gazetteers — deny-list SUPPRESS + name-list BOOST (never gate).
+
+Two independent precision mechanisms (W8 Step 3):

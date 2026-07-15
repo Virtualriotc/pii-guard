@@ -1,0 +1,9 @@
+Until step 4 runs, the proxy blocks every inference request (the safety
+baseline). If engine construction raises, we do NOT start the proxy with the
+default transformer silently forwarding — the default transformer already blocks,
+but we surface the error and exit rather than run half-wired.
+"""
+
+from __future__ import annotations
+
+import os

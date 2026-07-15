@@ -1,0 +1,4 @@
+        # A redirect while carrying auth -> refuse (do not re-send credentials).
+        if up.status in (301, 302, 303, 307, 308) and carries_auth:
+            up.close()
+            return _block_response("blocked: refusing auth-carrying redirect", status=502)

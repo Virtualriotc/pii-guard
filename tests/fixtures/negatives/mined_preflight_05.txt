@@ -1,0 +1,14 @@
+def _base_url_is_proxy(url: str | None, config: Config) -> bool:
+    """True iff `url` is a loopback URL on the configured proxy port."""
+    if not url:
+        return False
+    parsed = urlparse(url)
+    if parsed.hostname not in _LOOPBACK_HOSTS:
+        return False
+    # Port must match the proxy (default http port would be None -> not our proxy).
+    return parsed.port == config.port
+
+def _managed_override_reasons(
+    managed_settings_paths: list[str], config: Config
+) -> list[str]:
+    """Flag any managed-settings file that pins the base URL away from the proxy.

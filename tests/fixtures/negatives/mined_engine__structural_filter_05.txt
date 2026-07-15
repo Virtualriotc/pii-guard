@@ -1,0 +1,11 @@
+# IDENTIFIER patterns — dotted/snake/hyphen tokens that are SHAPE-IDENTICAL to a
+# disguised human name (`klara_vogelsang` vs `set_defaults`). A span overlapping
+# ONLY these (not an unambiguous pattern) is SCORE-GATED: dropped only when the
+# NER score is below STRUCTURAL_KEEP_THRESHOLD; at/above it the span survives,
+# because only the model's confidence separates a name from a code identifier.
+_IDENTIFIER_PATTERNS: tuple[re.Pattern[str], ...] = (
+    # Dotted-or-snake identifier: `a.set_defaults`, `name.lower`, `my_var_name`,
+    # `EntityKind.PERSON`. The SOTA identifier regex — a word joined to another by
+    # a dot or underscore. Requires >= 2 segments so a plain word is NOT matched.
+    re.compile(r"\b[A-Za-z_]\w*(?:[._][A-Za-z_]\w*)+\b"),
+)

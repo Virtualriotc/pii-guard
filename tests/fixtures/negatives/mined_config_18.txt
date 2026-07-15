@@ -1,0 +1,9 @@
+        An unset or unrecognized env value leaves `self.mode` (which itself defaults
+        to `standard`). `standard` is safe on API exposure — open-class PII is masked
+        to a placeholder, so no raw name reaches the API; `strict` only trades
+        usability for extra certainty by blocking those masked-anyway names.
+        """
+        env = os.environ.get("PII_GUARD_MODE", "").strip().lower()
+        if env in _VALID_MODES:
+            return env
+        return self.mode if self.mode in _VALID_MODES else "standard"

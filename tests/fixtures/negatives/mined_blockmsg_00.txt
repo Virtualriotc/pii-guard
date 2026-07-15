@@ -1,0 +1,7 @@
+"""The model-readable body returned on a block.
+
+When the guard blocks, Claude Code shows the model an error body. That body must
+be INFORMATIVE (so the model/user understands WHY it blocked and how to proceed)
+but must contain NO raw PII value — otherwise the block "reason" leaks the very
+content we blocked on the next turn (the model would re-send it in its
+explanation). So this body carries only:

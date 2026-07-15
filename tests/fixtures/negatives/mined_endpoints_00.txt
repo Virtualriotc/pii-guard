@@ -1,0 +1,13 @@
+"""Endpoint policy — single source of truth for method+path allowlisting.
+
+Match on **method + path**, never a substring of the full URL. The `?beta=true`
+query on `/v1/messages` is allowed (verified in the W-1 spike); path stays the
+key. Everything not explicitly allowed is fail-closed:
+  - POST with a body to an unknown path -> BLOCK
+  - GET carrying query params to an unknown path -> BLOCK
+  - a bare safe GET / HEAD to an allowed path -> passthrough
+"""
+
+from __future__ import annotations
+
+from enum import Enum

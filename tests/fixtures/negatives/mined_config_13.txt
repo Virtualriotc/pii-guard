@@ -1,0 +1,14 @@
+    # --- scan scope (real PII-ingress positions only) ---
+    # Claude Code POSTs a single payload per turn: a ~150KB `system` block (system
+    # prompt + auto-loaded CLAUDE.md/memory) and a `tools` schema array (tool
+    # definitions full of example names/orgs + high-entropy discriminator strings),
+    # plus `messages` (the actual conversation + tool RESULTS) and `metadata`.
+    # `system` and `tools` are STATIC, developer/user-authored, and re-sent verbatim
+    # every turn; scanning them blocked ~100% of real traffic on false PERSON/ORG/
+    # SECRET hits. Real PII ingress (file reads, Bash output, MCP/DB tool results)
+    # lands in `messages` (tool_result blocks) and `metadata` — which we ALWAYS scan
+    # deeply. So by default we SKIP the top-level `system` and `tools` branches only.
+    # Tradeoff: PII a user types into CLAUDE.md / a system prompt is not scanned by
+    # default (it is static + user-controlled). Set these True to scan those too.
+    scan_system: bool = False
+    scan_tools: bool = False

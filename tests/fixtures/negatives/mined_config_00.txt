@@ -1,0 +1,16 @@
+"""Configuration schema + loader.
+
+Single dataclass mirroring the TOML at `~/.config/pii-guard/config.toml`.
+All fields have safe defaults so the proxy runs fail-closed out of the box.
+TOML is read with the stdlib `tomllib` (Python 3.11+); unknown keys are ignored,
+missing keys fall back to defaults.
+"""
+
+from __future__ import annotations
+
+import os
+import tomllib
+from dataclasses import dataclass, field, fields
+from pathlib import Path
+
+DEFAULT_CONFIG_PATH = Path.home() / ".config" / "pii-guard" / "config.toml"

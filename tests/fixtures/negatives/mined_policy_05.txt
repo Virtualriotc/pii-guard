@@ -1,0 +1,10 @@
+@dataclass(frozen=True)
+class PolicyDecision:
+    action: str  # "forward" | "block"
+    reason: str | None  # for block; names TYPE + location, never a raw value
+
+def block_kinds_for(config: Config) -> frozenset[EntityKind]:
+    """The kinds that force a block in the effective preset.
+
+    STRICT: config.block_kinds (SECRET + open-class).
+    STANDARD (default): only SECRET — open-class kinds are masked instead.

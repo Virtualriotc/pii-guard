@@ -1,0 +1,24 @@
+    Never lowers a score, never drops a span. A PERSON not in the gazetteer is
+    returned UNCHANGED (recall guardrail — the boost is additive only).
+    """
+    if not det.spans:
+        return det
+    changed = False
+    out: list[Span] = []
+    for sp in det.spans:
+        if sp.kind is _BOOST_KIND and is_known_name(sp.text) and sp.score < _NAME_BOOST_FLOOR:
+            out.append(
+                Span(
+                    kind=sp.kind,
+                    start=sp.start,
+                    end=sp.end,
+                    score=_NAME_BOOST_FLOOR,
+                    text=sp.text,
+                )
+            )
+            changed = True
+        else:
+            out.append(sp)
+    if not changed:
+        return det
+    return Detection(spans=tuple(out), degraded=det.degraded)

@@ -1,0 +1,12 @@
+    RECALL GUARD (CRITICAL C): a token the NAME gazetteer recognizes is NEVER
+    denied, even if it also happens to be a builtin/keyword ('Max' -> a name, not
+    `max()`). This layers on top of the build-time `_NAME_COLLIDING_TOKENS`
+    subtraction so a name absent from that set but present in the gazetteer still
+    survives. Bias: keep the detection (block) whenever the span looks like a name.
+    """
+    tok = text.strip()
+    if not tok:
+        return False
+    if is_known_name(tok):
+        return False
+    return tok.lower() in _DENYLIST

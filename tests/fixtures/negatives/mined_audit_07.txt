@@ -1,0 +1,9 @@
+    endpoint : the request path (e.g. "/v1/messages"); structural, no PII.
+    action   : "forward" | "block" | "replaced".
+    counts_by_kind : per-EntityKind counts (values only, never the data).
+    latency_ms : processing latency for the decision.
+    mode     : posture used ("standard" | "strict").
+    path     : override the audit file location (tests); default = state dir.
+    """
+    audit_path = Path(path) if path is not None else _DEFAULT_AUDIT_PATH
+    audit_path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,17 @@
+    headers = request.headers
+    getter = getattr(headers, "get", None)
+    ce = getter("Content-Encoding") if callable(getter) else None
+    encodings = _parse_encodings(ce)
+
+    if not encodings:
+        return raw
+
+    if len(encodings) > cfg.max_decode_depth:
+        raise BadEncoding(
+            f"Content-Encoding depth {len(encodings)} exceeds max_decode_depth"
+        )
+
+    # Validate every listed encoding up front (fail closed on any unknown).
+    for enc in encodings:
+        if enc not in SUPPORTED_ENCODINGS:
+            raise BadEncoding(f"unsupported Content-Encoding: {enc}")

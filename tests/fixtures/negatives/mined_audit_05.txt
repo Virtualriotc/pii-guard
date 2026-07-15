@@ -1,0 +1,13 @@
+    Keys may be `EntityKind` (an Enum) or plain strings; we take the string
+    NAME/value only — never the object repr. Values must be ints (counts).
+    """
+    cleaned: dict[str, int] = {}
+    for key, value in (counts_by_kind or {}).items():
+        # EntityKind is a str-Enum -> str(key) yields "EntityKind.IBAN"; use .value.
+        name = getattr(key, "value", None)
+        if name is None:
+            name = key if isinstance(key, str) else str(key)
+        if not isinstance(value, int) or isinstance(value, bool):
+            continue  # counts are ints only; skip anything else (fail safe)
+        cleaned[str(name)] = value
+    return cleaned

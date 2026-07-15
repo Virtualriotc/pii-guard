@@ -1,0 +1,8 @@
+# Canonical documented defaults. `pii-guard init` writes this verbatim when no
+# config exists; `config.example.toml` in the repo root is a copy of it. Every
+# key equals its dataclass default below — safe, fail-closed out of the box.
+DEFAULT_CONFIG_TOML = """\
+# PII Guard config — ~/.config/pii-guard/config.toml
+# Every value here equals the built-in default; delete any line to fall back to
+# it. Missing keys use defaults; unknown keys are ignored. The proxy is
+# fail-closed out of the box, so an empty/absent file is already safe.

@@ -1,0 +1,15 @@
+        finally:
+            # -- (d) audit the outcome: types + counts + latency + mode only.
+            #    Wrapped so an audit failure can never flip a block into a forward
+            #    or leak; on audit error we simply skip the line (best effort).
+            try:
+                latency_ms = (time.monotonic() - started) * 1000.0
+                audit.record(
+                    endpoint=endpoint,
+                    action=decision.action,
+                    counts_by_kind=decision.counts,
+                    latency_ms=latency_ms,
+                    mode=mode,
+                )
+            except Exception:
+                pass

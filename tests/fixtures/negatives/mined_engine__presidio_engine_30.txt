@@ -1,0 +1,10 @@
+    @property
+    def ner_backend(self) -> str:
+        """'gliner' | 'spacy' | 'none' — for diagnostics / benchmarking."""
+        return self._ner_backend
+
+# Above this score a SECRET came from a reserved-prefix/PEM recognizer (a real
+# credential); below it, from the heuristic entropy scanner. A structured id
+# (IBAN/CC/DE_TAX_ID/...) that shares bytes with a *heuristic* SECRET is the
+# structured id — an IBAN is not a credential just because it is high-entropy.
+_ENTROPY_SECRET_MAX_SCORE = 0.85

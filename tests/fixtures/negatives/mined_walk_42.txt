@@ -1,0 +1,7 @@
+        if decision.action != "forward":
+            return ProxyDecision(
+                action="block",
+                masked_body=None,
+                reason=decision.reason or "blocked: policy denied (fail-closed)",
+                counts=dict(agg.counts),
+            )

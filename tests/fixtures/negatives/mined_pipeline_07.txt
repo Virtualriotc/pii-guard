@@ -1,0 +1,10 @@
+        try:
+            # -- session key: ctx carries raw session-id bytes; derive HMAC key.
+            raw_sid = ctx.get("session_key") if isinstance(ctx, dict) else None
+            if raw_sid is None:
+                decision = _block("blocked: no session id (fail-closed)")
+                return decision
+            session_id = (
+                raw_sid.decode("utf-8") if isinstance(raw_sid, bytes) else str(raw_sid)
+            )
+            session_key = session_key_for(session_id)

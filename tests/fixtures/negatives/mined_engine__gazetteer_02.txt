@@ -1,0 +1,9 @@
+  (b) NAME gazetteer BOOST ONLY — a PERSON span whose text is a known German name
+      gets its confidence RAISED. Membership is NEVER required: a name absent from
+      the gazetteer must still flag (recall guardrail; otherwise a novel name
+      leaks). Boost never lowers a score and never drops a span.
+
+RECALL GUARDRAILS (never trade a real detection):
+  * SECRET + all structured/checksummed kinds are NEVER deny-suppressed.
+  * `boost_names` only ever raises PERSON scores; it removes nothing.
+  * The deny list is EXACT whole-span match — never a substring.

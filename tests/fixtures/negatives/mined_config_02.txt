@@ -1,0 +1,3 @@
+# --- server / upstream ---
+port = 8787                              # loopback port Claude Code points at (ANTHROPIC_BASE_URL)
+upstream = "https://api.anthropic.com"   # the only allowed upstream (fixed allowlist)

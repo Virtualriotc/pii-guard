@@ -1,0 +1,11 @@
+  STANDARD (default — mask open-class, block only the un-maskable):
+    - open-class kinds (PERSON/LOCATION/ORG/ADDRESS) are MASKED, not blocked. A
+      masked name reaches the API as a placeholder — exactly as safe as a blocked
+      one — so masking loses no API-exposure safety and restores usability (hard-
+      blocking every contextual proper noun Claude Code injects blocked ~every
+      turn). Only SECRET forces a block on kind grounds.
+    - any bulk / high-risk-size / base64-decoded-to-PII / undecodable-binary
+      source -> BLOCK (a customer-data export is blocked, not masked — the safe
+      answer; those are un-maskable, not just a lone name).
+    - otherwise, only mask-class kinds remain: FORWARD and let the masker replace
+      them with deterministic HMAC labels.

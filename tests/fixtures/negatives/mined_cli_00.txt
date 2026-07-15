@@ -1,0 +1,13 @@
+"""`pii-guard` CLI — first-run setup + status.
+
+Commands:
+  pii-guard init      first-run setup (download model, write config, print exports,
+                      verify end-to-end)
+  pii-guard status    effective posture: config path, mode, audit-log location
+
+There is deliberately NO review/allow/deny command: a block is TERMINAL. A
+same-user model could forge any on-disk approval state, so the guard keeps none —
+the whole self-approval bug class is closed by construction.
+"""
+
+from __future__ import annotations

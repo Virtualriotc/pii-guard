@@ -1,0 +1,11 @@
+import json
+import os
+import time
+from pathlib import Path
+
+# XDG state dir default (respects $XDG_STATE_HOME if set).
+_STATE_HOME = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state"))
+_DEFAULT_AUDIT_PATH = _STATE_HOME / "pii-guard" / "audit.jsonl"
+
+# The ONLY keys that may ever appear in an audit line. Enforced on write.
+ALLOWED_FIELDS = frozenset({"ts", "endpoint", "action", "counts_by_kind", "latency_ms", "mode"})

@@ -1,0 +1,9 @@
+# aiohttp app-state key (typed, avoids NotAppKeyWarning).
+_CONFIG_KEY: web.AppKey[Config] = web.AppKey("config", Config)
+
+# The single production upstream allowlist. Tests may widen via _set_test_upstream_host.
+_ALLOWED_UPSTREAM_HOSTS = {"api.anthropic.com"}
+_TEST_EXTRA_HOST: str | None = None
+
+# Header names that carry auth — used to refuse auth-carrying redirects.
+_AUTH_HEADERS = frozenset({"authorization", "x-api-key"})

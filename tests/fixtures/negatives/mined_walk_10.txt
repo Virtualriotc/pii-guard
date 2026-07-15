@@ -1,0 +1,12 @@
+def _is_protocol_noise(text: str) -> bool:
+    """True iff `text` is EXACTLY an opaque protocol token (not real content).
+
+    Used to suppress false-positive detections (e.g. GLiNER scoring the model id
+    `claude-opus-4-8` or the role `user` as PERSON ~0.9) that would otherwise
+    block every request. Match is full-string; a real PII value under the same
+    key does not match and is still caught.
+    """
+    t = text.strip()
+    if t in _ROLE_ENUMS:
+        return True
+    return any(rx.match(t) for rx in _PROTOCOL_NOISE_RES)

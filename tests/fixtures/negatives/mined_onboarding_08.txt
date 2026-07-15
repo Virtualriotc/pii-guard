@@ -1,0 +1,17 @@
+    # 3. Image question — WITH the latency warning.
+    emit(
+        "Image OCR masking is OFF by default. When OFF, requests containing "
+        "images are BLOCKED (pixels are never forwarded un-scanned)."
+    )
+    answer = ask(
+        "Enable local OCR masking for images? This runs OCR locally and adds "
+        "noticeable latency to any turn with an image (it can be slow). [y/N]: "
+    )
+    mask_images = _is_yes(answer)
+    # Declining OCR must never mean leaking -> keep the block default.
+    images_when_off = "block"
+    env_writer("PII_GUARD_MASK_IMAGES", "1" if mask_images else "0")
+    emit(
+        f"Image OCR masking: {'ENABLED' if mask_images else 'disabled'} "
+        f"(images_when_off={images_when_off})."
+    )

@@ -1,0 +1,9 @@
+        spans = _dedupe(det.spans)
+        # Apply replacements right-to-left so earlier offsets remain valid.
+        out = text
+        for sp in sorted(spans, key=lambda s: s.start, reverse=True):
+            label = self.label_for(sp.text, sp.kind, session_key)
+            out = out[: sp.start] + label + out[sp.end :]
+            counts[sp.kind] = counts.get(sp.kind, 0) + 1
+
+        return MaskResult(text=out, blocked=False, block_reason=None, counts=counts)

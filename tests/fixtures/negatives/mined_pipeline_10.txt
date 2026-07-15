@@ -1,0 +1,8 @@
+            # -- choose the bytes the walk will scan. On "replaced" the image
+            #    blocks were swapped for masked OCR text (raw pixels dropped): scan
+            #    the rebuilt body. On "forward" (no image, or allow_log) scan the
+            #    ORIGINAL wire bytes so the walk sees exactly what would be sent.
+            if img.action == "replaced" and img.new_body_json is not None:
+                walk_body = json.dumps(img.new_body_json, ensure_ascii=False).encode("utf-8")
+            else:
+                walk_body = body

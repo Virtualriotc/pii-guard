@@ -1,0 +1,9 @@
+    # 1. Point Claude Code at the proxy.
+    proxy_url = f"http://127.0.0.1:{config.port}"
+    env_writer(_BASE_URL_ENV, proxy_url)
+    emit(f"Set {_BASE_URL_ENV} -> {proxy_url}")
+
+    # 2. Lock side channels (telemetry + nonessential/feedback traffic).
+    env_writer(_NONESSENTIAL_ENV, "1")
+    env_writer(_TELEMETRY_ENV, "0")
+    emit("Disabled nonessential traffic and telemetry (side channels locked).")

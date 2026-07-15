@@ -1,0 +1,15 @@
+    # 5. Preflight — side channels must be verifiably locked.
+    pf = preflight_fn(config)
+    if not pf.ok:
+        emit("Preflight FAILED — side channels are not fully locked:")
+        for reason in pf.reasons:
+            emit(f"  - {reason}")
+
+    protected = bool(canary_passed and pf.ok)
+    if protected:
+        emit("PROTECTED: proxy active, side channels locked, canary masked.")
+    else:
+        emit(
+            "NOT PROTECTED: refusing to declare protection until the canary "
+            "masks and preflight passes. Do not enter PII."
+        )

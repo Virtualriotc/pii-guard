@@ -1,0 +1,13 @@
+    def validate_result(self, pattern_text: str) -> bool | None:
+        # Structural guard only: reject anything that is not a plausible BIC.
+        # Presidio forces re.IGNORECASE on all patterns, so `[A-Z]` in the regex
+        # also matches lowercase — a plain German word like "Brackwasser" would
+        # otherwise register as a BIC and, via overlap precedence, SUPPRESS a real
+        # PERSON detection (a name would then be forwarded, not blocked). A real
+        # BIC is uppercase; reject any candidate that is not, and the mixed-case
+        # word false-positive disappears. Keep it pattern-only: no checksum exists.
+        if len(pattern_text) not in (8, 11):
+            return False
+        if pattern_text != pattern_text.upper():
+            return False  # not an uppercase BIC (Presidio IGNORECASE artifact)
+        return None  # pattern/context only — never a hard positive on shape alone

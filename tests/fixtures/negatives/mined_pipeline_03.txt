@@ -1,0 +1,11 @@
+Fail-closed specifics:
+  - JSON parse error / non-object top level -> block.
+  - Image policy says block (unscanned image, low-OCR, no backend) -> block.
+  - `mask_images=true` with no OCR backend wired yet -> `handle_image_blocks`
+    itself fail-closes to block (we pass no `ocr_fn`); correct until OCR lands.
+  - walk/masker error -> `redact_json` returns a block ProxyDecision.
+  - anything unexpected -> the outer `except` returns a block.
+
+No PII value ever reaches the audit log or a block reason (walk/policy/masker
+guarantee value-free reasons; we only forward those + counts).
+"""

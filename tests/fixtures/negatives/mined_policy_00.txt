@@ -1,0 +1,5 @@
+"""STANDARD / strict posture policy — the certainty core.
+
+The walk collects *signals* (which kinds appeared anywhere, and whether the
+payload is a bulk/tabular/high-risk/base64-PII source). `decide()` turns those
+signals into a single request-level action:

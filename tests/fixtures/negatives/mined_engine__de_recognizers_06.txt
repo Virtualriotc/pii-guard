@@ -1,0 +1,11 @@
+    def __init__(
+        self,
+        supported_language: str = "de",
+        supported_entity: str = "ADDRESS",
+    ) -> None:
+        super().__init__(
+            supported_entity=supported_entity,
+            patterns=self.PATTERNS,
+            context=self.CONTEXT,
+            supported_language=supported_language,
+        )

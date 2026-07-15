@@ -1,0 +1,18 @@
+`request` only needs: `async read() -> bytes` and a mapping `headers`. aiohttp's
+`web.Request` satisfies this; tests use a minimal fake.
+"""
+
+from __future__ import annotations
+
+import time
+import zlib
+from typing import Protocol
+
+from .config import Config
+
+# gzip streams: zlib with this wbits value handles the gzip header/trailer.
+_GZIP_WBITS = 16 + zlib.MAX_WBITS
+# raw deflate (no zlib header) fallback.
+_RAW_DEFLATE_WBITS = -zlib.MAX_WBITS
+
+_CHUNK = 64 * 1024

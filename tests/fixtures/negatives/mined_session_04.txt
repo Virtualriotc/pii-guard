@@ -1,0 +1,9 @@
+def session_key_for(session_id: str, secret_path: str | os.PathLike[str] | None = None) -> bytes:
+    """Derive the per-session key = HMAC(master_secret, session_id).
+
+    Deterministic per id; different id -> different key. The master secret is
+    auto-created (0600) if absent. `secret_path` is injectable for tests.
+    """
+    path = Path(secret_path) if secret_path is not None else DEFAULT_SECRET_PATH
+    secret = _load_or_create_master_secret(path)
+    return hmac.new(secret, session_id.encode("utf-8"), sha256).digest()

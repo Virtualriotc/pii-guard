@@ -1,0 +1,16 @@
+def check(
+    env: dict[str, str],
+    config: Config,
+    managed_settings_paths: list[str] | None = None,
+) -> PreflightResult:
+    """Pure gate: PASS only when every side channel is locked. No I/O beyond
+    reading the explicitly-passed managed-settings paths."""
+    reasons: list[str] = []
+
+    if env.get(NONESSENTIAL_TRAFFIC_ENV) != "1":
+        reasons.append(
+            f"nonessential traffic not disabled ({NONESSENTIAL_TRAFFIC_ENV}=1 required)"
+        )
+
+    if env.get(TELEMETRY_ENV) == "1":
+        reasons.append(f"telemetry force-enabled ({TELEMETRY_ENV}=1); disable it")

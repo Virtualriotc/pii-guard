@@ -1,0 +1,10 @@
+def decide(signals: PolicySignals, config: Config) -> PolicyDecision:
+    """Return the request-level forward/block decision. Fail-closed on doubt."""
+    # 0. Degraded detector (HIGH #5): a required recognizer threw or the NER
+    #    backend was unavailable, so the scan was INCOMPLETE — we cannot trust the
+    #    span set (a name may be unseen). Block in BOTH modes (fail closed): a
+    #    broken detector must never forward unmasked open-class PII.
+    if signals.degraded:
+        return PolicyDecision(
+            "block", "blocked: detector degraded/unavailable (fail-closed)"
+        )

@@ -1,0 +1,9 @@
+class DeAddressRecognizer(PatternRecognizer):
+    """German street-address booster (pattern/context only, no checksum).
+
+    Catches 'Ahornweg 42', 'Musterstrasse 5, 10115 Berlin', etc. NER LOCATION
+    is the primary signal; this raises recall on the classic street form.
+    """
+
+    PATTERNS = [Pattern("DE street address", _ADDRESS_REGEX, 0.4)]
+    CONTEXT = ["adresse", "anschrift", "wohnhaft", "strasse", "straße", "wohnort", "plz"]

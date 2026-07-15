@@ -1,0 +1,5 @@
+# --- secrets ---
+# A hard-block SECRET requires a KNOWN CREDENTIAL SHAPE (reserved prefix / PEM
+# header / secret-named key=value). Shannon entropy alone must NOT hard-block: a
+# git SHA / UUID / base64 chunk is high-entropy but not a credential.
+entropy_secret = false                   # true = also hard-block prefix-less high-entropy tokens (more false blocks)

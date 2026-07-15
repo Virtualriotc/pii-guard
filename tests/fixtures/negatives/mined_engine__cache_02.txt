@@ -1,0 +1,14 @@
+Bounded LRU (`maxsize`, default 4096 entries): least-recently-used eviction keeps
+memory flat across a long session while covering the growing re-sent history.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import threading
+from collections import OrderedDict
+
+from pii_guard.contract import Detection, Engine
+
+class CachedEngine:
+    """Engine decorator: memoise detect() results in a bounded LRU. Engine-compatible."""

@@ -1,0 +1,12 @@
+@dataclass(frozen=True)
+class OnboardingResult:
+    """Outcome of onboarding. `protected` is the gate: True only when safe."""
+
+    protected: bool
+    mask_images: bool
+    images_when_off: str
+    canary_passed: bool
+    preflight_reasons: list[str] = field(default_factory=list)
+
+def _default_env_writer(key: str, value: str) -> None:
+    """Live env writer stub.

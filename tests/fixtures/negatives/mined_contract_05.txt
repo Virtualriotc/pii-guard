@@ -1,0 +1,7 @@
+# Proxy decision contract
+@dataclass(frozen=True)
+class ProxyDecision:
+    action: str  # "forward" | "block"
+    masked_body: bytes | None
+    reason: str | None  # for block; no raw value
+    counts: dict[EntityKind, int]

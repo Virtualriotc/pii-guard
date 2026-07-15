@@ -1,0 +1,8 @@
+    # 4. Canary — prove the masker actually masks before claiming protection.
+    canary_input = f"Testwert IBAN {canary_value} pruefen"
+    try:
+        canary_output = masker_fn(canary_input)
+        canary_passed = canary_value not in canary_output
+    except Exception:
+        canary_passed = False
+    emit(f"Canary masking check: {'PASSED' if canary_passed else 'FAILED'}.")

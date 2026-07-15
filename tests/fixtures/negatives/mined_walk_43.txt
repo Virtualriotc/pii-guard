@@ -1,0 +1,15 @@
+        masked_bytes = json.dumps(masked, ensure_ascii=False).encode("utf-8")
+        return ProxyDecision(
+            action="forward",
+            masked_body=masked_bytes,
+            reason=None,
+            counts=dict(agg.counts),
+        )
+    except Exception:
+        # Any masker/walk error -> fail closed. No detail (could carry a value).
+        return ProxyDecision(
+            action="block",
+            masked_body=None,
+            reason="blocked: masker error (fail-closed)",
+            counts={},
+        )

@@ -1,0 +1,29 @@
+    def _run_spacy(self, text: str) -> tuple[list[Span], bool]:  # pragma: no cover - fallback
+        assert self._spacy is not None
+        label_map = {
+            "PER": EntityKind.PERSON,
+            "PERSON": EntityKind.PERSON,
+            "LOC": EntityKind.LOCATION,
+            "GPE": EntityKind.LOCATION,
+            "ORG": EntityKind.ORG,
+        }
+        out: list[Span] = []
+        try:
+            ents = self._spacy(text).ents
+        except Exception:  # spaCy crashed -> degraded (fail closed)
+            log.exception("engine: spaCy inference failed")
+            return [], True
+        for ent in ents:
+            kind = label_map.get(ent.label_)
+            if kind is None:
+                continue
+            out.append(
+                Span(
+                    kind=kind,
+                    start=ent.start_char,
+                    end=ent.end_char,
+                    score=0.85,  # spaCy gives no confidence; fixed nominal
+                    text=ent.text,
+                )
+            )
+        return out, False

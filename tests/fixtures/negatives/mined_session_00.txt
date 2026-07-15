@@ -1,0 +1,8 @@
+"""Per-session key derivation for stateless pseudonym labels.
+
+`session_key = HMAC(local_master_secret, session_id)`. The master secret is a
+random 32-byte value auto-created once in a root-only (0600) local file; the
+per-session key is a pure function of that secret plus the Claude Code
+`x-claude-code-session-id`. Because the label in `masker.py` is itself a pure
+function of (value, session_key), pseudonyms are fully stateless and
+restart-proof: no value->label map is ever stored.

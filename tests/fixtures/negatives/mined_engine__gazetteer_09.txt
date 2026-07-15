@@ -1,0 +1,10 @@
+    # Harness-ranked top FP PERSON tokens (from docs/precision-report.md). These
+    # are the empirically-observed hallucinated "names" in our own source. Add new
+    # ones here as the harness surfaces them on real logs.
+    top_fp = {
+        "name", "person", "self", "point", "local", "property",
+        "kind", "entitykind", "type", "text", "value", "start", "end",
+        "hash", "source", "token", "secret", "key",
+        "reviewer", "recognizer", "handler", "required", "role",
+    }
+    deny.update(top_fp)

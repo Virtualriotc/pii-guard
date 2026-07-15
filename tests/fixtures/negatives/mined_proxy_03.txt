@@ -1,0 +1,19 @@
+Public API:
+    run_proxy(config)                    -> run the server (blocking)
+    build_app(config)                    -> aiohttp Application (for tests)
+    set_request_transformer(fn)          -> install the masker-caller (W3)
+    reset_request_transformer()          -> restore fail-closed default
+Transformer signature: Callable[[bytes, dict], ProxyDecision]
+    ctx keys: {"path", "method", "session_key", "query_keys"}
+"""
+
+from __future__ import annotations
+
+import os
+import secrets
+from typing import Callable
+
+import aiohttp
+from aiohttp import web
+
+from urllib.parse import urlencode

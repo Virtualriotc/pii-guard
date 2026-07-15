@@ -1,0 +1,11 @@
+def _append(audit_path: Path, entry: dict) -> None:
+    """Append one JSONL line under an advisory lock, fsync'd."""
+    line = json.dumps(entry, ensure_ascii=False, separators=(",", ":")) + "\n"
+    with audit_path.open("a", encoding="utf-8") as fh:
+        _lock(fh)
+        try:
+            fh.write(line)
+            fh.flush()
+            os.fsync(fh.fileno())
+        finally:
+            _unlock(fh)

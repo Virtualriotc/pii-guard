@@ -1,0 +1,8 @@
+def _image_data(block: dict) -> tuple[str, str]:
+    """Extract (base64_data, media_type) from an image block, tolerantly."""
+    source = block.get("source") or {}
+    data = source.get("data", "") if isinstance(source, dict) else ""
+    media_type = source.get("media_type", "") if isinstance(source, dict) else ""
+    return (data if isinstance(data, str) else ""), (
+        media_type if isinstance(media_type, str) else ""
+    )

@@ -1,0 +1,12 @@
+# GLiNER model id + the labels we ask it for, mapped to our EntityKind.
+GLINER_MODEL = "urchade/gliner_multi_pii-v1"
+_GLINER_LABELS = ["person", "location", "organization"]
+_GLINER_LABEL_MAP = {
+    "person": EntityKind.PERSON,
+    "location": EntityKind.LOCATION,
+    "organization": EntityKind.ORG,
+}
+# Recall-tuned: PERSON threshold is deliberately low (missing a name is the
+# costly error). LOCATION/ORG a touch higher to hold down noise.
+_GLINER_THRESHOLD = 0.35
+_PERSON_THRESHOLD = 0.30

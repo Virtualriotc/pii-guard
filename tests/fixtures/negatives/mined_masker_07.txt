@@ -1,0 +1,10 @@
+        # Secrets short-circuit to a block (never forwarded, never masked).
+        for sp in det.spans:
+            if sp.kind in SECRET_KINDS:
+                counts[sp.kind] = counts.get(sp.kind, 0) + 1
+                return MaskResult(
+                    text="",  # blocked: never carry the raw body forward
+                    blocked=True,
+                    block_reason=f"blocked: {sp.kind.value} at offset {sp.start}",
+                    counts=counts,
+                )

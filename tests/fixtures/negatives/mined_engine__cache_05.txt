@@ -1,0 +1,9 @@
+    def clear(self) -> None:
+        with self._lock:
+            self._cache.clear()
+            self.hits = 0
+            self.misses = 0
+
+    def __getattr__(self, name: str):
+        # Transparently expose the wrapped engine's other attrs (e.g. ner_backend).
+        return getattr(self._engine, name)

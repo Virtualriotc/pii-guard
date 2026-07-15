@@ -1,0 +1,17 @@
+# The ONLY keys that may appear in a human-override (allow/deny) audit line.
+# hash/types/source/session are all VALUE-FREE (a content hash, kind names, a
+# source label, an opaque session id) — never a raw PII value or body.
+
+try:  # POSIX advisory lock (macOS/Linux). Absent on Windows -> best-effort no-op.
+    import fcntl
+
+    def _lock(fh) -> None:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+
+    def _unlock(fh) -> None:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+
+except ImportError:  # pragma: no cover - non-POSIX fallback
+
+    def _lock(fh) -> None:
+        pass

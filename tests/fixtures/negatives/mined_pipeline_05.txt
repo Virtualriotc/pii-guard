@@ -1,0 +1,9 @@
+def build_transformer(
+    engine: Engine, config: Config, masker: StatelessMasker | None = None
+) -> Callable[[bytes, dict], ProxyDecision]:
+    """Compose images -> walk -> audit into the proxy request transformer.
+
+    Bound to a warm `engine` + `config`. The returned callable is what the proxy
+    calls per request; it owns the fail-closed contract end to end.
+    """
+    _masker = masker or StatelessMasker()

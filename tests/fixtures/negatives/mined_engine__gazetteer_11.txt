@@ -1,0 +1,3 @@
+    Exact match only: 'Claude' -> True, 'Claudia' -> False, 'self' -> True,
+    'Selfridge' -> False. A multi-word span is denied only if the full string
+    matches (so 'Bertram Hufnagel' is never denied).

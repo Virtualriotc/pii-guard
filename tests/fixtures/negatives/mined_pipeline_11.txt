@@ -1,0 +1,4 @@
+            # -- (c) recursive walk + policy -> the masked/blocked decision. A
+            #    detected block-class span or secret ALWAYS blocks; there is no
+            #    approval path (no on-disk trust state a same-user model could forge).
+            decision = redact_json(walk_body, engine, _masker, session_key, config)

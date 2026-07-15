@@ -1,0 +1,26 @@
+    return {
+        "type": "error",
+        "error": {
+            "type": "pii_guard_blocked",
+            # A model-legible explanation. Names TYPES, never a value. States the
+            # remedy. A block is final — there is no approve/allow mechanism.
+            "message": (
+                "PII Guard blocked this request: it was NOT sent to the API. "
+                "Detected types: "
+                + (", ".join(types) if types else "(policy)")
+                + ". This block is final — the guard has no approve/allow "
+                "mechanism (a same-user process could forge any on-disk approval, "
+                "so none exists by design). To proceed, remove or edit the flagged "
+                "content, or change the mode via PII_GUARD_MODE / adjust the "
+                "config. Do not attempt to bypass the guard."
+            ),
+            # Structured fields for tooling. All value-free.
+            "pii_guard": {
+                "blocked": True,
+                "sent_to_api": False,
+                "reason": decision.reason,  # value-free by walk/policy contract
+                "types": types,
+                "counts": counts,
+            },
+        },
+    }

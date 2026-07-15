@@ -1,0 +1,9 @@
+def _block_response(reason: str, status: int = 403) -> web.Response:
+    """A Claude-visible error body. Contains a reason (type+location), no raw value."""
+    return web.json_response(
+        {
+            "type": "error",
+            "error": {"type": "pii_guard_blocked", "message": reason},
+        },
+        status=status,
+    )

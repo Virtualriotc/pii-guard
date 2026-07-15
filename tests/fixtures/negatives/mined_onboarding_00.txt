@@ -1,0 +1,1 @@
+"""W5 onboarding — interactive first-run that must earn the word "protected".

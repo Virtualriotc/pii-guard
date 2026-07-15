@@ -1,0 +1,13 @@
+    `query_string` is the ALREADY-FILTERED query to append (callers pass the
+    allowlisted query for MASK paths; passthrough GETs have no query by policy).
+    """
+    upstream_host = cfg.upstream_host
+    if not _upstream_allowed(upstream_host):
+        return _block_response("blocked: upstream host not allowlisted")
+
+    url = cfg.upstream.rstrip("/") + path
+    if query_string:
+        url = f"{url}?{query_string}"
+
+    headers = _filtered_forward_headers(request, upstream_host)
+    carries_auth = any(h in _AUTH_HEADERS for h in (k.lower() for k in headers))

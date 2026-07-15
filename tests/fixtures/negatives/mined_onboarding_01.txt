@@ -1,0 +1,11 @@
+Flow:
+  1. Point Claude Code at the proxy (write ANTHROPIC_BASE_URL).
+  2. Lock the side channels (write CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 and
+     force telemetry off) so PII can't route around the proxy (meta-plan §2.4).
+  3. Ask the image question WITH a latency warning; write `mask_images`
+     accordingly. Declining OCR keeps `images_when_off="block"` — declining must
+     never mean leaking pixels.
+  4. Run a CANARY: push a synthetic IBAN through the real masker and assert it
+     comes back masked. A masker that leaks it means the guard is broken.
+  5. Run preflight. REFUSE to declare "protected" unless the canary passed AND
+     preflight passed.

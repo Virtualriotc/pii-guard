@@ -1,0 +1,6 @@
+    def label_for(self, value: str, kind: EntityKind, session_key: bytes) -> str:
+        """Pure pseudonym: `TYPE_<base32-6>` from HMAC(session_key, value)."""
+        return f"{kind.value}_{_short_hash(value, session_key)}"
+
+    def mask(self, text: str, det: Detection, session_key: bytes) -> MaskResult:
+        """Replace non-secret spans with stable labels; a SECRET span -> block.

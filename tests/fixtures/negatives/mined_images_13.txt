@@ -1,0 +1,10 @@
+    # OCR each image and build the masked-text replacement. Any low-confidence
+    # OCR or exception short-circuits to a hard block (fail closed) — we NEVER
+    # forward raw pixels. The image block is dropped entirely.
+    def _ocr_to_text_block(block: dict) -> dict:
+        data, media_type = _image_data(block)
+        result = ocr_fn(data, media_type)
+        if result is None or result.confidence < MIN_OCR_CONFIDENCE:
+            raise _LowConfidence
+        masked_text = mask_fn(result.text)
+        return {"type": "text", "text": f"[image OCR, pixels removed]\n{masked_text}"}

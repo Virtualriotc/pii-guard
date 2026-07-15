@@ -1,0 +1,9 @@
+    if masker_fn is None:
+        try:
+            masker_fn = _build_canary_masker(config)
+        except Exception as exc:
+            emit(f"  ENGINE: could not build the masker ({type(exc).__name__}: {exc}).")
+            masker_fn = lambda text: text  # noqa: E731 — canary will FAIL (safe)
+
+    def _ask(_prompt: str) -> str:
+        return "y" if enable_image_ocr else "n"

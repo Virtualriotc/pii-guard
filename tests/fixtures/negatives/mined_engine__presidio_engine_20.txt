@@ -1,0 +1,26 @@
+        `degraded` is True if ANY recognizer raised — a skipped recognizer means
+        we may have missed a structured id/secret, so we cannot forward safely.
+        """
+        out: list[Span] = []
+        degraded = False
+        for rec in self._pattern_recognizers:
+            try:
+                results = rec.analyze(text, rec.supported_entities, nlp_artifacts=None)
+            except Exception:  # a bad recognizer must not silently drop detection
+                log.exception("engine: recognizer %s failed", type(rec).__name__)
+                degraded = True
+                continue
+            for r in results or []:
+                kind = _PRESIDIO_ENTITY_MAP.get(r.entity_type)
+                if kind is None:
+                    continue
+                out.append(
+                    Span(
+                        kind=kind,
+                        start=r.start,
+                        end=r.end,
+                        score=float(r.score),
+                        text=text[r.start : r.end],
+                    )
+                )
+        return out, degraded

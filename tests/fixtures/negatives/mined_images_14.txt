@@ -1,0 +1,13 @@
+    try:
+        new_body = _rebuild(body_json, _ocr_to_text_block)
+    except _LowConfidence:
+        return _block_decision(
+            "blocked: OCR confidence too low on an image (fail-closed)", n
+        )
+    except Exception:
+        return _block_decision("blocked: OCR/masking failed on an image (fail-closed)", n)
+
+    return ImageDecision(action="replaced", new_body_json=new_body, image_count=n)
+
+class _LowConfidence(Exception):
+    """Internal signal: OCR confidence under threshold -> fail closed."""

@@ -1,0 +1,10 @@
+# --- posture ---
+# "standard" (default): MASK open-class PII (PERSON/LOCATION/ORG/ADDRESS) + all
+#   structured IDs; HARD-BLOCK only the un-maskable (secrets, bulk/tabular PII,
+#   images with OCR off, undecodable binary). Env PII_GUARD_MODE overrides per run.
+# "strict": additionally HARD-BLOCK open-class PII (never forward a name the NER
+#   is only "somewhat sure" about) — safer, but blocks far more real traffic.
+mode = "standard"
+
+# --- language ---
+language = "de"                          # detection language for the NER model

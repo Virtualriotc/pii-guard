@@ -1,0 +1,7 @@
+    return OnboardingResult(
+        protected=protected,
+        mask_images=mask_images,
+        images_when_off=images_when_off,
+        canary_passed=canary_passed,
+        preflight_reasons=list(pf.reasons),
+    )

@@ -1,0 +1,9 @@
+    return _transform
+
+def install_masker(engine: Engine, config: Config) -> Callable[[bytes, dict], ProxyDecision]:
+    """Register the masker transformer with the proxy; return it (for tests)."""
+    from . import proxy
+
+    transformer = make_transformer(engine, config)
+    proxy.set_request_transformer(transformer)
+    return transformer

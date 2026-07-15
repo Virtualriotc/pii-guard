@@ -1,0 +1,16 @@
+from __future__ import annotations
+
+import json
+import time
+from typing import Callable
+
+from . import audit, blockmsg, images
+from .config import Config
+from .contract import Engine, ProxyDecision
+from .masker import StatelessMasker
+from .session import session_key_for
+from .walk import redact_json
+
+def _block(reason: str) -> ProxyDecision:
+    """A fail-closed block decision. Reason names TYPE/location, never a value."""
+    return ProxyDecision(action="block", masked_body=None, reason=reason, counts={})

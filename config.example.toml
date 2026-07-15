@@ -1,0 +1,67 @@
+# PII Guard — example config
+#
+# Copy to ~/.config/pii-guard/config.toml (or run `pii-guard init`, which writes
+# a copy of this if none exists). Every value below EQUALS the built-in default,
+# so an empty or absent file is already safe and fail-closed. Delete any line to
+# fall back to its default; unknown keys are ignored; missing keys use defaults.
+
+# --- server / upstream ---
+port = 8787                              # loopback port Claude Code points at (ANTHROPIC_BASE_URL)
+upstream = "https://api.anthropic.com"   # the ONLY allowed upstream (fixed allowlist; not user-overridable at runtime)
+
+# --- posture ---
+# "standard" (default): MASK open-class PII (PERSON/LOCATION/ORG/ADDRESS) + all
+#   structured IDs; HARD-BLOCK only the un-maskable (secrets, bulk/tabular PII,
+#   images with OCR off, undecodable binary). Env PII_GUARD_MODE overrides per run.
+# "strict": additionally HARD-BLOCK open-class PII (never forward a name the NER
+#   is only "somewhat sure" about) — safer, but blocks far more real traffic.
+mode = "standard"
+
+# --- language ---
+language = "de"                          # detection language for the NER model (GLiNER multi-PII)
+
+# --- images / OCR (onboarding / `pii-guard init` set these) ---
+mask_images = false                      # true = OCR images locally and mask; false = block image requests
+images_when_off = "block"                # when mask_images is false: "block" | "allow_log" (allow_log FORWARDS pixels — avoid)
+
+# --- secrets ---
+# A hard-block SECRET requires a KNOWN CREDENTIAL SHAPE (reserved prefix such as
+# AKIA/ghp_/sk-, a PEM header, or a secret-named key=value). Shannon entropy
+# ALONE must not hard-block: a git SHA / UUID / base64 chunk is high-entropy but
+# not a credential (blocking on entropy nuked real traffic in dogfood).
+entropy_secret = false                   # true = also hard-block prefix-less high-entropy tokens (more false blocks)
+
+# --- scan scope (real PII-ingress positions only) ---
+# The top-level `system` block and `tools` schema are static, user/developer-
+# authored, and re-sent verbatim every turn; scanning them tripped false blocks
+# on ~100% of real traffic. Tool RESULTS (the real leak vector — file reads, Bash
+# output, MCP/DB results) live under `messages`, which is ALWAYS scanned deeply.
+# Tradeoff: PII a user TYPES into CLAUDE.md / a system prompt is not scanned by
+# default (it is static + user-controlled). Set true to scan those branches too.
+scan_system = false                      # scan the top-level system prompt block
+scan_tools = false                       # scan the tools schema array
+
+# --- decompression safety caps (decompression-bomb / DoS guards) ---
+max_compressed_bytes = 5000000           # reject request bodies larger than this before decompressing
+max_expanded_bytes = 50000000            # reject if decompression would exceed this many bytes
+max_expansion_ratio = 50                 # reject if expanded/compressed ratio exceeds this
+max_decode_depth = 2                     # max nested decode/decompress levels before blocking
+decompress_timeout_ms = 2000             # CPU-time budget (ms) for a single decompression
+
+# --- base64 -> binary fail-closed threshold ---
+# A magic-less base64/hex blob that decodes to non-UTF-8 bytes is blocked only
+# when it is large enough to plausibly hide content. Short magic-less decodes
+# (git SHAs, UUIDs, MD5s, base64 nonces) are forwarded, not blocked. Lower to
+# tighten (blocks smaller opaque blobs); raise to loosen.
+max_binary_decode_bytes = 64             # decoded-byte length above which a magic-less binary blob is blocked
+
+# --- high-risk fail-closed ---
+block_high_risk_sources = true           # block bulk/large sources carrying ANY PII (never MASK a customer export — block it)
+high_risk_min_bytes = 50000              # content >= this many bytes containing ANY PII -> block
+bulk_min_records = 10                    # tabular / JSON-array with >= this many PII rows -> block
+
+# --- policy kinds (ADVANCED; the preset above normally governs these) ---
+# Kinds that HARD-BLOCK in strict mode. SECRET always blocks in both presets;
+# the open-class kinds here are MASKED (not blocked) in the default standard preset.
+# Deterministic regex/checksum kinds (IBAN/EMAIL/PHONE/…) are always MASKED.
+block_kinds = ["SECRET", "PERSON", "LOCATION", "ORG", "ADDRESS"]

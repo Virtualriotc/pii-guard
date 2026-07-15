@@ -1,0 +1,12 @@
+def _filtered_forward_headers(request: web.Request, upstream_host: str) -> dict[str, str]:
+    """Copy request headers minus hop-by-hop; rewrite Host to the upstream."""
+    out: dict[str, str] = {}
+    for name, value in request.headers.items():
+        if name.lower() in _HOP_BY_HOP:
+            continue
+        out[name] = value
+    out["Host"] = upstream_host
+    return out
+
+def _allowlisted_query(request: web.Request) -> str:
+    """Rebuild the query string keeping ONLY `FORWARD_QUERY_ALLOWLIST` keys.

@@ -1,0 +1,30 @@
+# PROTOCOL-ENUM keys + their EXACT allowed enum values. CRITICAL D: we no longer
+# skip these keys by NAME (that leaked any PII sitting under an arbitrary nested
+# field called `type`/`role`/`media_type` — tool/MCP data has such fields). Instead
+# we SCAN the value and pass it through unscanned ONLY when it is EXACTLY one of
+# the Anthropic-validated discriminator enums below. Any non-enum value under these
+# keys is scanned like anything else (fail-safe default). A value under a
+# DIFFERENTLY-named key is always scanned.
+_ROLE_ENUM_VALUES = frozenset({"user", "assistant", "system", "tool"})
+_TYPE_ENUM_VALUES = frozenset(
+    {
+        "text", "image", "tool_use", "tool_result", "thinking",
+        "redacted_thinking", "document", "message", "base64", "url",
+        "server_tool_use", "web_search_tool_result", "content", "message_start",
+        "message_delta", "message_stop", "content_block_start",
+        "content_block_delta", "content_block_stop", "input_json_delta",
+        "text_delta", "thinking_delta", "signature_delta", "ping", "error",
+    }
+)
+# Common MIME types Anthropic accepts for image/document source.media_type.
+_MEDIA_TYPE_ENUM_VALUES = frozenset(
+    {
+        "image/png", "image/jpeg", "image/gif", "image/webp",
+        "application/pdf", "text/plain",
+    }
+)
+_PROTOCOL_ENUM_BY_KEY: dict[str, frozenset[str]] = {
+    "role": _ROLE_ENUM_VALUES,
+    "type": _TYPE_ENUM_VALUES,
+    "media_type": _MEDIA_TYPE_ENUM_VALUES,
+}

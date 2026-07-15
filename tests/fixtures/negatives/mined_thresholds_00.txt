@@ -1,0 +1,7 @@
+"""Per-entity confidence thresholds — a precision post-filter (W8 Step 4).
+
+Presidio exposes one global threshold; a gate wants a floor PER KIND. We drop a
+span whose `score` is below its kind's floor. The floors are CALIBRATED on the
+validation corpus (`tools/precision_eval.py` + the fixture scores in
+`docs/precision-report.md`) to the lowest value that meets the precision goal
+WITHOUT dropping any real detection.

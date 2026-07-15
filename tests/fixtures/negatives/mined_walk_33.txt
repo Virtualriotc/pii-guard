@@ -1,0 +1,14 @@
+    def _count_bulk_delimited(self, text: str) -> None:
+        """CSV/TSV: >= bulk_min_records rows each carrying PII -> bulk."""
+        lines = [ln for ln in text.splitlines() if ln.strip()]
+        if len(lines) < self.config.bulk_min_records:
+            return
+        for delim in (",", "\t", ";"):
+            # require a consistent multi-column shape to call it tabular
+            if all(delim in ln for ln in lines[:3]):
+                pii_rows = sum(
+                    1 for ln in lines if self._detect(ln).spans
+                )
+                if pii_rows >= self.config.bulk_min_records:
+                    self.bulk = True
+                return

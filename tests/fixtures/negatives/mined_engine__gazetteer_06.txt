@@ -1,0 +1,7 @@
+# Confidence floor a known-name PERSON span is raised to (never lowered below the
+# original). Low enough to sit under any PERSON threshold Step 4 sets, so the
+# boost only ever HELPS recall, never re-introduces an FP.
+_NAME_BOOST_FLOOR = 0.85
+
+def _build_denylist() -> frozenset[str]:
+    """Assemble the lowercase deny-list of known non-PII tokens.

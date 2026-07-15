@@ -1,0 +1,2 @@
+    def _run_patterns(self, text: str, language: str) -> tuple[list[Span], bool]:
+        """Run the pattern recognizers. Returns (spans, degraded).

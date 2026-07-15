@@ -1,0 +1,16 @@
+from __future__ import annotations
+
+import re
+
+from pii_guard.contract import Detection, EntityKind, Span
+
+# Only these kinds may be suppressed by the structural filter. Everything else
+# (SECRET + all structured/checksummed kinds) is protected — see module docstring.
+_SUPPRESSIBLE = frozenset(
+    {
+        EntityKind.PERSON,
+        EntityKind.LOCATION,
+        EntityKind.ORG,
+        EntityKind.ADDRESS,
+    }
+)

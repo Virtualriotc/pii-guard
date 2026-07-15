@@ -1,0 +1,11 @@
+    - Enforces `max_compressed_bytes` on the raw wire body.
+    - Enforces `max_decode_depth` on layered Content-Encoding.
+    - Decompresses gzip/deflate incrementally, aborting on
+      `max_expanded_bytes` / `max_expansion_ratio` / `decompress_timeout_ms`.
+    - Unknown encoding -> BadEncoding. Corrupt stream -> BadEncoding.
+    - No compression -> returns the raw body unchanged (still size-capped).
+    """
+    raw = await request.read()
+
+    if len(raw) > cfg.max_compressed_bytes:
+        raise BodyTooLarge("request body exceeds max_compressed_bytes")

@@ -1,0 +1,10 @@
+            # -- (a) parse the JSON body. Parse error / non-object -> block.
+            try:
+                parsed = json.loads(body.decode("utf-8"))
+            except (json.JSONDecodeError, UnicodeDecodeError, ValueError):
+                decision = _block("blocked: request body is not valid JSON (fail-closed)")
+                return decision
+            if not isinstance(parsed, dict):
+                # Anthropic request bodies are objects; anything else is unexpected.
+                decision = _block("blocked: unexpected top-level JSON shape (fail-closed)")
+                return decision

@@ -1,0 +1,13 @@
+def _hf_cache_size_hint() -> str:
+    """Best-effort ' (cache NNN MB)' hint; empty string if unavailable."""
+    try:
+        from huggingface_hub import scan_cache_dir
+
+        total = scan_cache_dir().size_on_disk
+        return f" (HF cache {total / 1e6:.0f} MB on disk)"
+    except Exception:
+        return ""
+
+def _write_config_if_absent(emit: EmitFn, config_path: Path) -> None:
+    """Write the documented default config.toml if none exists (reuse config.py)."""
+    from .config import DEFAULT_CONFIG_TOML

@@ -1,0 +1,6 @@
+    # --- decompression safety caps ---
+    max_compressed_bytes: int = 5_000_000
+    max_expanded_bytes: int = 50_000_000
+    max_expansion_ratio: int = 50
+    max_decode_depth: int = 2
+    decompress_timeout_ms: int = 2000

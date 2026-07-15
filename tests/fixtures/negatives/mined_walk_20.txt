@@ -1,0 +1,4 @@
+    def _note(self, det: Detection) -> None:
+        for kind, n in det.max_kind_counts.items():
+            self.kinds.add(kind)
+            self.counts[kind] = self.counts.get(kind, 0) + n

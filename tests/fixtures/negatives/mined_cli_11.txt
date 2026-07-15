@@ -1,0 +1,8 @@
+    # Runtime is offline from here — prove the guard never needs the network.
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
+    # (d) canary + preflight, reusing onboarding.py. env_writer both sets this
+    #     process's env (so the same-process preflight is meaningful) AND records
+    #     the exact lines the user must persist in their shell.
+    exports: dict[str, str] = {}

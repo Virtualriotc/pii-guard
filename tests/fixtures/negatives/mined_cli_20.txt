@@ -1,0 +1,12 @@
+    s = sub.add_parser("status", help="show effective posture (config, mode, audit log)")
+    s.set_defaults(func=_cmd_status)
+
+    return p
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+if __name__ == "__main__":
+    raise SystemExit(main())

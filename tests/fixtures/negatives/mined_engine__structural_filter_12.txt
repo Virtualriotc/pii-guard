@@ -1,0 +1,11 @@
+    for seg in segs:
+        if _NAME_SEGMENT_RE.match(seg):
+            continue  # Title-case / all-caps word -> name-shaped
+        if is_known_name(seg):
+            continue  # lowercase but a KNOWN name (klara/vogelsang) -> keep
+        return False  # a non-name-shaped, non-known-name segment -> code
+    return True
+
+# A code marker immediately after a span makes it a call/assignment, not a name:
+# `set_defaults(` / `foo=`. Used to force-drop even a Title-case span in code.
+_CODE_MARKER_AFTER = frozenset("(=")

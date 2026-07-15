@@ -1,0 +1,12 @@
+AskFn = Callable[[str], str]
+EmitFn = Callable[[str], None]
+MaskerFn = Callable[[str], str]  # the real masker (text -> masked text)
+PreflightFn = Callable[[Config], PreflightResult]
+EnvWriter = Callable[[str, str], None]  # (key, value) -> persist to shell/settings
+
+# A synthetic (invented) IBAN used only to prove masking works end-to-end.
+DEFAULT_CANARY_IBAN = "DE09100100101234567890"
+
+_NONESSENTIAL_ENV = "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+_TELEMETRY_ENV = "CLAUDE_CODE_ENABLE_TELEMETRY"
+_BASE_URL_ENV = "ANTHROPIC_BASE_URL"

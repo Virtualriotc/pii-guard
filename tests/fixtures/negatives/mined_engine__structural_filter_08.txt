@@ -1,0 +1,7 @@
+def structural_spans(text: str) -> list[tuple[int, int]]:
+    """Return merged (start, end) char ranges of every structural token in `text`.
+
+    Overlapping/adjacent matches from different patterns are merged into maximal
+    ranges so a later overlap check is a simple interval test.
+    """
+    return _merged_ranges(text, _PATTERNS)

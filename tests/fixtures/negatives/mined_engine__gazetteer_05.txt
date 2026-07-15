@@ -1,0 +1,13 @@
+# Only these kinds may be deny-suppressed (parity with the structural filter):
+# SECRET + structured/checksummed kinds are protected.
+_SUPPRESSIBLE = frozenset(
+    {
+        EntityKind.PERSON,
+        EntityKind.LOCATION,
+        EntityKind.ORG,
+        EntityKind.ADDRESS,
+    }
+)
+
+# Boost applies only to PERSON (LOCATION/ORG are handled by thresholds, not names).
+_BOOST_KIND = EntityKind.PERSON

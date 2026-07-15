@@ -1,0 +1,26 @@
+        merged = _resolve_overlaps(spans)
+        # Fail closed (HIGH #5): if a required recognizer threw or the NER backend
+        # is unavailable/crashed, the span set is INCOMPLETE — mark degraded so
+        # policy blocks rather than trusting a partial scan.
+        det = Detection(spans=tuple(merged), degraded=patt_degraded or ner_degraded)
+        # W8 precision post-filters (order matters; each protects SECRET +
+        # structured kinds, so recall on those is never touched):
+        #   1. structural — drop OPEN-CLASS spans over code-shaped tokens
+        #      (UUID/hex/base64/URL/path/dotted-snake identifier).
+        #   2. deny-list  — drop OPEN-CLASS spans whose text is exactly a known
+        #      non-PII word (keyword/builtin/product name/top FP token).
+        #   3. name boost — RAISE (never lower/drop) PERSON scores that are known
+        #      German names. Additive only: a novel name still flags (recall).
+        #   4. context penalty — lower PERSON/ORG scores when code cues
+        #      (import/class/def/model/gpt/llama/...) are present. Only lowers;
+        #      the threshold then decides. A ~0.998 real name survives the penalty.
+        #   5. per-entity thresholds — drop spans below their calibrated floor
+        #      (PERSON raised to 0.5; checksummed + PHONE kept low so no real id is
+        #      dropped). SECRET never thresholded. Runs LAST (after boost + penalty)
+        #      so a boosted known name clears the floor and a penalized FP drops.
+        det = strip_structural_noise(det, text)
+        det = strip_denylist_noise(det, text)
+        det = boost_names(det)
+        det = apply_context_penalty(det, text)
+        det = apply_thresholds(det)
+        return det

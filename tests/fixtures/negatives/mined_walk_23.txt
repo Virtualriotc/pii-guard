@@ -1,0 +1,8 @@
+        A detected block-class span or secret ALWAYS counts: there is no per-node
+        approval path. Blocks are terminal by construction — the guard keeps no
+        approvable trust state, so a same-user model cannot forge a self-approval.
+        """
+        det = self._detect(text)
+        det = _strip_protocol_noise(det)  # drop opaque-scaffolding false positives
+
+        self._note(det)

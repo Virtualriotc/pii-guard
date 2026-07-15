@@ -1,0 +1,15 @@
+    @property
+    def has_secret(self) -> bool:
+        return any(span.kind in SECRET_KINDS for span in self.spans)
+
+    @property
+    def max_kind_counts(self) -> dict[EntityKind, int]:  # for audit (counts only)
+        counts: dict[EntityKind, int] = {}
+        for span in self.spans:
+            counts[span.kind] = counts.get(span.kind, 0) + 1
+        return counts
+
+class Engine(Protocol):
+    """Warm, in-process. Pure detection. No masking, no I/O beyond model load."""
+
+    def detect(self, text: str, language: str = "de") -> Detection: ...

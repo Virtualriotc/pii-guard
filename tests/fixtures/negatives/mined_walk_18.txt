@@ -1,0 +1,19 @@
+    def __init__(
+        self,
+        engine: Engine,
+        masker: StatelessMasker,
+        session_key: bytes,
+        config: Config,
+    ):
+        self.engine = engine
+        self.masker = masker
+        self.session_key = session_key
+        self.config = config
+        self.kinds: set[EntityKind] = set()
+        self.counts: dict[EntityKind, int] = {}
+        self.bulk = False
+        self.high_risk_bytes = False
+        self.base64_pii = False
+        self.base64_binary = False  # base64 decoding to non-UTF-8 binary -> block
+        self.degraded = False  # a detection ran degraded (HIGH #5) -> policy blocks
+        self.key_name_secret = False

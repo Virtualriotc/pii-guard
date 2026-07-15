@@ -1,0 +1,12 @@
+def _resolve_overlaps(spans: list[Span]) -> list[Span]:
+    """Drop lower-precedence spans that overlap a higher-precedence one.
+
+    Precedence = (_rank, then higher score, then longer span). Two spans of the
+    same kind that overlap are collapsed to the better one, so we never emit
+    duplicate/nested detections of the same value.
+    """
+    if not spans:
+        return []
+
+    def sort_key(s: Span) -> tuple[int, float, int]:
+        return (_rank(s), -s.score, -(s.end - s.start))

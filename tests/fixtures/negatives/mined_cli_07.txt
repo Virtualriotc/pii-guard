@@ -1,0 +1,10 @@
+    engine = PresidioEngine(config.language, entropy_secret=config.entropy_secret)
+    masker = StatelessMasker()
+    key = session_key_for("pii-guard-init-canary")
+
+    def _mask(text: str) -> str:
+        det = engine.detect(text, language=config.language)
+        res = masker.mask(text, det, key)
+        return "" if res.blocked else res.text
+
+    return _mask

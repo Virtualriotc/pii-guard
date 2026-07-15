@@ -1,0 +1,10 @@
+    # (c) print the EXACT shell exports the user must add.
+    emit("[4/4] shell setup")
+    emit("  Add these to your shell profile (~/.zshrc or ~/.bashrc), then open a")
+    emit("  new terminal so Claude Code routes through the guard:")
+    emit("")
+    for key, value in exports.items():
+        emit(f"    export {key}={value}")
+    emit("")
+    emit("  Then start the proxy in its own terminal:")
+    emit("    python -m pii_guard")

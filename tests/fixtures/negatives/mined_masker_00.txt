@@ -1,0 +1,10 @@
+"""Deterministic, stateless pseudonym masker.
+
+A pseudonym label is a PURE function of (canonicalized value, session key):
+
+    label = f"{TYPE}_{base32(HMAC-SHA256(session_key, value))[:6]}"
+
+There is NO value->label map, in memory or on disk. A proxy restart mid-session
+therefore yields identical labels for identical values (coreference is preserved
+within a session; different sessions get different keys and thus different
+labels). This closes the PERSON_1/PERSON_7 drift the design warns about.

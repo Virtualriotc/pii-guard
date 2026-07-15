@@ -1,0 +1,15 @@
+    Seams (`download_fn`, `masker_fn`, `config_path`, `env_writer`, `preflight_fn`)
+    default to the real implementations and are injected in tests so no network,
+    model, or shell state is touched.
+    """
+    from .config import DEFAULT_CONFIG_PATH, load_config, validate_effective
+    from .onboarding import run_onboarding
+
+    cfg_path = config_path or DEFAULT_CONFIG_PATH
+
+    emit("PII Guard — first-run setup")
+    emit("=" * 60)
+
+    # (a) download the model ONCE (network on), verify it loads.
+    emit("[1/4] model")
+    model_ok = download_fn(emit)

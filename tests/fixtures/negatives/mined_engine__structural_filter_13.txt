@@ -1,0 +1,5 @@
+def strip_structural_noise(det: Detection, text: str) -> Detection:
+    """Drop OPEN-CLASS spans overlapping a code-shaped structural token.
+
+    A span (kind PERSON/LOCATION/ORG/ADDRESS) is dropped when it overlaps a
+    structural range and is not otherwise protected. Two protection layers:

@@ -1,0 +1,5 @@
+# --- high-risk fail-closed ---
+block_high_risk_sources = true           # block bulk/large sources carrying ANY PII (never mask a customer export)
+high_risk_min_bytes = 50000              # content >= this many bytes with ANY PII -> block
+bulk_min_records = 10                    # tabular / JSON-array with >= this many PII rows -> block
+"""

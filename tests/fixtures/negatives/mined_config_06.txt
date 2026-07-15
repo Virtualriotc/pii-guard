@@ -1,0 +1,8 @@
+# --- scan scope (real PII-ingress positions only) ---
+# The top-level `system` block and `tools` schema are static, user/developer-
+# authored, and re-sent every turn; scanning them tripped false blocks on ~100%
+# of real traffic. Tool RESULTS (the real leak vector) live under `messages`,
+# which is ALWAYS scanned. PII typed into CLAUDE.md / system prompt is not
+# scanned by default (static + user-controlled). Set true to scan those too.
+scan_system = false
+scan_tools = false

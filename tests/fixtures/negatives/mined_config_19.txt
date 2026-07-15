@@ -1,0 +1,11 @@
+    @property
+    def upstream_host(self) -> str:
+        """Hostname of the upstream (for the loopback-only allowlist check)."""
+        from urllib.parse import urlparse
+
+        return urlparse(self.upstream).hostname or ""
+
+    @property
+    def bind_host(self) -> str:
+        """Always loopback. Not configurable — a hard safety invariant."""
+        return "127.0.0.1"

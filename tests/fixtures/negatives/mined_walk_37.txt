@@ -1,0 +1,4 @@
+def _walk_and_mask(
+    node: Any, agg: _Aggregator, key: str | None = None, top_level: bool = False
+) -> Any:
+    """Recursively rebuild `node`, masking string leaves.

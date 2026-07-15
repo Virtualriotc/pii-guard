@@ -1,0 +1,7 @@
+        # Sub-parse for extra signals (key-name rules inside nested docs, bulk,
+        # base64) so a nested SECRET / bulk / base64-PII still blocks.
+        self._subscan(text)
+        # Image `data` payloads are governed by the image policy (images.py runs
+        # first: block / allow_log-forward / OCR-replace). Don't re-block them as
+        # "binary" here or an opted-in allow_log image would block.
+        self._scan_base64(text, is_image_data=(source == "data"))

@@ -1,0 +1,8 @@
+    # --- posture (STANDARD default; per-session env override PII_GUARD_MODE) ---
+    mode: str = "standard"  # "standard" | "strict"
+    # `block_kinds` are the kinds that hard-block in `strict`; the default
+    # `standard` preset masks the open-class ones (only SECRET stays a hard block).
+    block_kinds: tuple[str, ...] = field(default_factory=lambda: _DEFAULT_BLOCK_KINDS)
+
+    def resolved_mode(self) -> str:
+        """Effective preset, honoring the per-session `PII_GUARD_MODE` env override.

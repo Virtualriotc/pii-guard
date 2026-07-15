@@ -1,0 +1,6 @@
+def _has_binary_magic(data: bytes) -> bool:
+    """True if `data` opens with a known compression/image/container signature."""
+    return any(data.startswith(sig) for sig in _BINARY_MAGIC_PREFIXES)
+
+def _try_decompress(data: bytes, config: Config) -> str | None:
+    """Bounded gzip/zlib decompress of `data`, returning UTF-8 text or None (#7).

@@ -1,0 +1,10 @@
+    def _transform(node: object) -> object:
+        if _is_image_block(node):
+            return image_to_block(node)  # type: ignore[arg-type]
+        if isinstance(node, dict):
+            return {k: _transform(v) for k, v in node.items()}
+        if isinstance(node, list):
+            return [_transform(v) for v in node]
+        return node
+
+    return _transform(body_json)  # type: ignore[return-value]

@@ -1,0 +1,18 @@
+# Precedence when spans overlap: lower rank wins. Secrets first (block), then
+# checksummed structured ids, then other structured, then open-class NER.
+_KIND_RANK = {
+    EntityKind.SECRET: 0,
+    EntityKind.IBAN: 1,
+    EntityKind.CREDIT_CARD: 1,
+    EntityKind.DE_TAX_ID: 1,
+    EntityKind.EMAIL: 2,
+    EntityKind.PHONE: 2,
+    EntityKind.DE_VAT_ID: 3,
+    EntityKind.DE_ID_CARD: 3,
+    EntityKind.DE_PLZ: 3,
+    EntityKind.BIC: 3,
+    EntityKind.ADDRESS: 4,
+    EntityKind.PERSON: 5,
+    EntityKind.LOCATION: 5,
+    EntityKind.ORG: 5,
+}

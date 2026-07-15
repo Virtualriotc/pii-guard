@@ -1,0 +1,11 @@
+RECALL GUARDRAILS (never trade a real detection):
+  * SECRET spans are NEVER dropped — a credential is token-shaped by nature and a
+    missed secret is the worst error (fail closed).
+  * Structured / checksummed spans (IBAN/EMAIL/PHONE/DE_TAX_ID/CREDIT_CARD/
+    DE_VAT_ID/DE_ID_CARD/DE_PLZ/BIC) are NEVER dropped — they earned their place
+    via regex+checksum, and many are legitimately dotted/hex/@-shaped (an email
+    contains dots and an `@`; an IBAN is a long alnum run). Only OPEN-CLASS
+    kinds (PERSON/LOCATION/ORG/ADDRESS) are eligible for structural suppression.
+  * A real name that merely sits ADJACENT to a path/identifier (no character
+    overlap) is untouched — overlap is required, not proximity.
+"""

@@ -1,0 +1,43 @@
+# virtualenvs
+.venv/
+venv/
+env/
+
+# python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# packaging / build artifacts
+*.egg-info/
+*.egg
+build/
+dist/
+
+# internal recorder / protocol capture output — never publish
+docs/protocol-capture.jsonl
+
+# local runtime state (nonce / pending / allow / audit) if ever created in-tree
+# (normal location is ~/.local/state/pii-guard and ~/.config/pii-guard)
+state/
+.local/
+.config/
+pii-guard-state/
+*.master_secret
+
+# model cache — never commit the ~1 GB NER weights
+models/
+.cache/
+*.safetensors
+*.onnx
+*.bin
+
+# logs
+*.log
+
+# OS / editor cruft
+.DS_Store
+*.swp

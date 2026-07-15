@@ -1,0 +1,7 @@
+"""Recursive JSON structure walk + sub-parsers -> a single ProxyDecision.
+
+This is the leak-regression core. A Claude Code request body is JSON, but PII and
+secrets routinely hide inside *strings that are themselves serialized* — a
+tool_result whose `content` is a JSON string, a dotenv dump, a CSV, a URL query,
+or a base64 blob. Scanning only the outer JSON string nodes is insufficient; we
+must:

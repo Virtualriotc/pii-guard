@@ -1,0 +1,21 @@
+    emit("=" * 60)
+    config_ok = not config_problems
+    ok = model_ok and result.canary_passed and result.protected and config_ok
+    if ok:
+        emit("RESULT: PASS — model ready, canary masked, side channels lockable.")
+    else:
+        if not config_ok:
+            emit("WARNING — unsafe config (these settings reduce protection):")
+            for problem in config_problems:
+                emit(f"  - {problem}")
+            emit("RESULT: FAIL (unsafe config)")
+        else:
+            emit("RESULT: NOT READY:")
+        if not model_ok:
+            emit("  - model not installed (open-class name detection will be degraded).")
+        if not result.canary_passed:
+            emit("  - CANARY FAILED — the masker did not mask a synthetic IBAN. Do NOT use.")
+        if not result.protected and result.preflight_reasons:
+            for reason in result.preflight_reasons:
+                emit(f"  - preflight: {reason}")
+    return 0 if ok else 1

@@ -1,0 +1,12 @@
+    action:
+      "forward"  -> use `new_body_json` as-is (no image, or allow_log pass-through)
+      "replaced" -> image blocks swapped for masked OCR text; pixels dropped
+      "block"    -> fail closed; `new_body_json` is None; `reason` names why
+    """
+
+    action: str  # "forward" | "block" | "replaced"
+    new_body_json: dict | None
+    reason: str | None = None
+    flagged: bool = False  # audit: an un-OCR'd image was let through (allow_log)
+    image_count: int = 0  # how many image blocks were seen
+    counts: dict = field(default_factory=dict)  # reserved for audit parity

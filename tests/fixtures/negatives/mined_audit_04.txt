@@ -1,0 +1,5 @@
+    def _unlock(fh) -> None:
+        pass
+
+def _clean_counts(counts_by_kind: dict) -> dict[str, int]:
+    """Coerce counts to {str_kind: int}. Non-conforming entries are dropped.

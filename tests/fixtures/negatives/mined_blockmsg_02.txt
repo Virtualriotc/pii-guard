@@ -1,0 +1,10 @@
+from .contract import ProxyDecision
+
+def build(decision: ProxyDecision) -> dict:
+    """Build the model-readable block body (structured, VALUE-FREE, informative).
+
+    decision: the blocking ProxyDecision (its `counts` gives types+counts, its
+              `reason` gives a value-free location word).
+    """
+    counts = {str(getattr(k, "value", k)): int(v) for k, v in (decision.counts or {}).items()}
+    types = sorted(counts.keys())

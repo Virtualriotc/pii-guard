@@ -1,0 +1,10 @@
+    def __init__(self, engine: Engine, maxsize: int = 4096) -> None:
+        self._engine = engine
+        self._maxsize = max(1, maxsize)
+        self._cache: "OrderedDict[tuple[str, str], Detection]" = OrderedDict()
+        self._lock = threading.Lock()
+        self.hits = 0
+        self.misses = 0
+
+    def _key(self, text: str, language: str) -> tuple[str, str]:
+        return (hashlib.sha256(text.encode("utf-8")).hexdigest(), language)

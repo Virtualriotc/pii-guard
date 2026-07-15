@@ -1,0 +1,8 @@
+def _short_hash(value: str, session_key: bytes) -> str:
+    digest = hmac.new(session_key, _canonical(value), sha256).digest()
+    # base32 (RFC 4648, no padding) -> [A-Z2-7]; upper-case, label-safe.
+    b32 = base64.b32encode(digest).decode("ascii").rstrip("=")
+    return b32[:_LABEL_CHARS]
+
+def _dedupe(spans: tuple[Span, ...]) -> list[Span]:
+    """Sort by start; drop any span that overlaps an already-accepted one.

@@ -1,0 +1,5 @@
+    deadline = time.monotonic() + (cfg.decompress_timeout_ms / 1000.0)
+    data = raw
+    for enc in encodings:
+        data = _decompress_one(data, enc, cfg, deadline)
+    return data

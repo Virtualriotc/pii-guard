@@ -1,0 +1,9 @@
+    # --- secrets ---
+    # A hard-block SECRET requires a KNOWN CREDENTIAL SHAPE (reserved prefix /
+    # PEM header / `key=value` for a secret-named key). Shannon-entropy alone must
+    # NOT create a hard-block SECRET: a git SHA, a UUID, or a base64 chunk is
+    # high-entropy but not a credential, and blocking a request over one nuked real
+    # traffic in dogfood. Entropy stays available as a secondary, tunable signal —
+    # set True to let a prefix-less high-entropy token hard-block (max recall, at
+    # the cost of false blocks over hashes/ids). Default off.
+    entropy_secret: bool = False

@@ -1,0 +1,16 @@
+    def contains(self, token: str) -> bool:
+        tok = token.strip()
+        if not tok:
+            return False
+        if tok.lower() in _BUNDLED_NAMES:
+            return True
+        nd = self._dataset()
+        if nd is not None:
+            try:
+                r = nd.search(tok)
+                return bool(r.get("first_name") or r.get("last_name"))
+            except Exception:
+                return False
+        return False
+
+_GAZ = _NameGazetteer(use_dataset=False)

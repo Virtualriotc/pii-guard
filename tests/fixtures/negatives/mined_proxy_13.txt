@@ -1,0 +1,8 @@
+    On MASK paths the full query string is an unmasked byte channel: any key we
+    forward verbatim could exfiltrate PII in the URL. We keep only the API-
+    required keys (e.g. `beta`) and drop everything else (key AND value).
+    """
+    pairs = [
+        (k, v) for k, v in request.query.items() if k in FORWARD_QUERY_ALLOWLIST
+    ]
+    return urlencode(pairs)

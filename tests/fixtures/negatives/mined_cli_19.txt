@@ -1,0 +1,14 @@
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="pii-guard", description="PII Guard CLI")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    i = sub.add_parser(
+        "init",
+        help="first-run setup: download the model, write config, print shell exports, verify",
+    )
+    i.add_argument(
+        "--enable-image-ocr",
+        action="store_true",
+        help="enable local OCR masking for images (adds latency); default off = block image requests",
+    )
+    i.set_defaults(func=_cmd_init)

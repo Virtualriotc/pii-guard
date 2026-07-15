@@ -1,0 +1,10 @@
+def _rank(s: Span) -> int:
+    """Precedence rank (lower wins). A low-score (entropy) SECRET is demoted
+    below structured kinds so it cannot mask a real IBAN/card/tax-id."""
+    if s.kind is EntityKind.SECRET and s.score < _ENTROPY_SECRET_MAX_SCORE:
+        return 4  # heuristic secret: below structured, above open-class NER
+    return _KIND_RANK.get(s.kind, 9)
+
+@contextlib.contextmanager
+def _nullctx():  # pragma: no cover - only used when torch is absent
+    yield

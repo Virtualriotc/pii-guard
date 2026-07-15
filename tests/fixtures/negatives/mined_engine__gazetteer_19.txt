@@ -1,0 +1,8 @@
+    A whitespace token is a known name if the gazetteer contains it directly, OR
+    — RECALL FIX for the confirmed lowercase-snake leak — if it is a dotted/snake/
+    hyphen-joined token (`klara_vogelsang`, `klara.vogelsang`, `klara-vogelsang`)
+    whose EVERY alphabetic segment is a known name. GLiNER scores such a disguised
+    name low (`klara_vogelsang` ~0.45) and the boost never fired because the whole
+    token was not in the list; splitting on the joiner recovers it, boosts it over
+    the PERSON floor, and blocks. A joined token with ANY non-name segment (a code
+    identifier like `set_defaults`) is NOT a known name -> unaffected.

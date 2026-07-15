@@ -1,0 +1,16 @@
+class _NameGazetteer:
+    """Membership test over German names. Lazily loads names-dataset if enabled."""
+
+    def __init__(self, use_dataset: bool = False) -> None:
+        self._use_dataset = use_dataset
+        self._nd = None
+
+    def _dataset(self):
+        if self._nd is None and self._use_dataset:
+            try:  # optional heavy dep; fall back to bundled on any failure
+                from names_dataset import NameDataset
+
+                self._nd = NameDataset()
+            except Exception:
+                self._use_dataset = False
+        return self._nd

@@ -1,0 +1,8 @@
+"""Negative-context penalty for open-class NER (W8 Step 5).
+
+An open-class span (PERSON/ORG) that sits in text containing CODE CUES —
+`import`, `class`, `def`, `function`, `model`, `gpt`, `llama`, ... — is far more
+likely a code identifier or a model/product token than a real name. We SUBTRACT a
+fixed penalty from its score. Combined with the Step 4 PERSON threshold (0.5), a
+low-confidence span in a code context is then dropped; a high-confidence real name
+(~0.998) survives because 0.998 − penalty is still above the floor.

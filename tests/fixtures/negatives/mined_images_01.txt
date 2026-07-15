@@ -1,0 +1,11 @@
+  - `mask_images=false, images_when_off="block"`  -> BLOCK (the safe default;
+    declining OCR must never mean leaking pixels).
+  - `mask_images=false, images_when_off="allow_log"` -> FORWARD unchanged but
+    FLAG it for audit (the user explicitly accepted the risk).
+  - `mask_images=true` -> run `ocr_fn` on each image, mask the extracted text
+    with `mask_fn`, and REPLACE the image block with a text block carrying the
+    masked transcript. The base64 pixels are DROPPED — never forwarded. Forwarding
+    the original base64 while masking only a side transcript would still leak the
+    picture (Codex new #1).
+  - `mask_images=true` + any OCR confidence below `min_ocr_confidence`, or a
+    missing `ocr_fn`, or an OCR/mask exception -> BLOCK (fail closed).

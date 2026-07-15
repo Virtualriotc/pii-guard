@@ -1,0 +1,3 @@
+# Back-compat union: every structural pattern (unambiguous + identifier). Callers
+# that only need "is this token structural at all" use `structural_spans`.
+_PATTERNS: tuple[re.Pattern[str], ...] = _UNAMBIGUOUS_PATTERNS + _IDENTIFIER_PATTERNS

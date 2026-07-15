@@ -1,0 +1,8 @@
+    Missing file -> all defaults. Unknown keys -> ignored. Missing keys -> default.
+    """
+    cfg_path = Path(path) if path is not None else DEFAULT_CONFIG_PATH
+    if not cfg_path.exists():
+        return Config()
+
+    with cfg_path.open("rb") as f:
+        data = tomllib.load(f)

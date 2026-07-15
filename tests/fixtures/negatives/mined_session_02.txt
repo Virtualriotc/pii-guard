@@ -1,0 +1,8 @@
+    Fail-closed: if the file exists but is unreadable or empty, we raise rather
+    than silently minting a new secret (which would break label stability).
+    """
+    if path.exists():
+        data = path.read_bytes()
+        if not data:
+            raise ValueError("master secret file is empty (refusing to proceed)")
+        return data

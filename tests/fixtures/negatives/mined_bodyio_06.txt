@@ -1,0 +1,11 @@
+    Raises BodyTooLarge if the expanded size exceeds `max_expanded_bytes` (always),
+    or if the expansion ratio exceeds `max_expansion_ratio` once the expanded body
+    is non-trivial (> `_RATIO_GATE_BYTES`); BadEncoding if the bytes are not valid
+    for the encoding.
+    """
+    if encoding in ("gzip", "x-gzip"):
+        wbits = _GZIP_WBITS
+    elif encoding == "deflate":
+        wbits = zlib.MAX_WBITS  # try zlib-wrapped first; fall back to raw below
+    else:
+        raise BadEncoding(f"unsupported Content-Encoding: {encoding}")

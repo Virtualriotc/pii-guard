@@ -1,0 +1,10 @@
+# Known TOP-LEVEL Anthropic Messages API numeric params. These are protocol
+# scalars (sampling/limits), never PII, and must round-trip as JSON numbers — a
+# low-precision numeric match (e.g. `max_tokens`=32000 matching DE_PLZ) would
+# stringify them into a placeholder and Anthropic 400s ("max_tokens: Input should
+# be a valid integer"). Skipped by POSITION (top level only) so a same-named field
+# buried in tool/message DATA is still scanned. Non-numeric values under these keys
+# are NOT skipped (they'd be unexpected and are scanned normally).
+_TOP_LEVEL_NUMERIC_PARAMS = frozenset(
+    {"max_tokens", "temperature", "top_p", "top_k", "top_logprobs", "seed", "n"}
+)

@@ -1,0 +1,3 @@
+        # URL query string -> key-name rule on params.
+        if "=" in text and ("&" in text or "?" in text):
+            self._scan_query(text)

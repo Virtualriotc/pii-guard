@@ -1,0 +1,5 @@
+"""Request pipeline — the security-critical glue that composes the guard.
+
+`build_transformer(engine, config)` returns the `Callable[[bytes, dict], ProxyDecision]`
+the proxy installs via `set_request_transformer`. For EVERY inference request it
+runs, IN ORDER:

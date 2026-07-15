@@ -1,0 +1,2 @@
+def _is_name_shaped(text: str) -> bool:
+    """True iff `text` is a DISGUISED NAME (name-shaped or known-name segments).

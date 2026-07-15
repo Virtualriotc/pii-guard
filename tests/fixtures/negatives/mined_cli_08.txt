@@ -1,0 +1,11 @@
+def run_init(
+    *,
+    enable_image_ocr: bool = False,
+    emit: EmitFn = print,
+    download_fn: Callable[[EmitFn], bool] = _download_model,
+    masker_fn: Callable[[str], str] | None = None,
+    config_path: Path | None = None,
+    env_writer: Callable[[str, str], None] | None = None,
+    preflight_fn=None,
+) -> int:
+    """First-run setup + verification. Returns 0 iff safe to start using.

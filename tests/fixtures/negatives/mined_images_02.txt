@@ -1,0 +1,12 @@
+OCR is pluggable: pass any `ocr_fn(data_b64, media_type) -> OcrResult`. Tests fake
+it; production wires Tesseract/Ollama-vision behind the same signature. No OCR
+dependency is hard-required here.
+
+This module is STANDALONE (no proxy import). It operates on the parsed request
+JSON (a dict) and returns an `ImageDecision`; integration wires it into the walk.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Callable

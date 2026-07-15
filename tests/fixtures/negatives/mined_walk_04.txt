@@ -1,0 +1,11 @@
+# TOP-LEVEL keys of a Claude Code request body that carry STATIC, user/developer-
+# authored scaffolding (never live PII ingress) and are re-sent verbatim every
+# turn: the `system` prompt (incl. auto-loaded CLAUDE.md/memory) and the `tools`
+# schema array. Scanning them blocked ~100% of real traffic on false PERSON/ORG/
+# SECRET hits (example names/orgs + high-entropy discriminator strings). They are
+# skipped by TOP-LEVEL POSITION ONLY (never by key-name anywhere in the tree — a
+# nested field called `system`/`tools` inside tool data is still scanned). Real
+# PII ingress (file reads, Bash output, MCP/DB tool RESULTS) lands in `messages`
+# (tool_result blocks) and `metadata`, which are ALWAYS scanned in full. Each
+# branch can be re-enabled via config (`scan_system` / `scan_tools`).
+_TOP_LEVEL_SCAN_FLAG = {"system": "scan_system", "tools": "scan_tools"}

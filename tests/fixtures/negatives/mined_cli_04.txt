@@ -1,0 +1,27 @@
+    Heavy deps (gliner/torch/transformers) are imported locally so `status` works
+    without the engine extra installed.
+    """
+    # Allow network for this one download; runtime is forced offline afterwards.
+    os.environ["HF_HUB_OFFLINE"] = "0"
+    os.environ["TRANSFORMERS_OFFLINE"] = "0"
+    os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+    try:
+        from gliner import GLiNER  # noqa: F401 (engine extra)
+        from .engine.presidio_engine import GLINER_MODEL
+    except Exception as exc:  # engine extra not installed
+        emit(f"  MODEL: FAILED — engine deps missing ({type(exc).__name__}: {exc}).")
+        emit("         install them with:  pip install 'pii-guard[engine]'")
+        return False
+    emit(f"  MODEL: downloading {GLINER_MODEL} (~1.1 GB on first run; cached after).")
+    emit("         progress bars below are from huggingface_hub; then it goes offline.")
+    try:
+        model = GLiNER.from_pretrained(GLINER_MODEL)
+        model.eval()
+        # Verify inference actually runs (not just that files downloaded).
+        model.predict_entities("Herr Mustermann wohnt in Berlin.", ["person"])
+    except Exception as exc:
+        emit(f"  MODEL: FAILED to download/load ({type(exc).__name__}: {exc}).")
+        return False
+    size = _hf_cache_size_hint()
+    emit(f"  MODEL: OK — {GLINER_MODEL} loaded and inferred{size}.")
+    return True

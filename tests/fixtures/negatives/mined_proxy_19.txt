@@ -1,0 +1,15 @@
+async def _handle(request: web.Request) -> web.StreamResponse:
+    """Single entrypoint. Fail-closed on ANY unexpected condition."""
+    cfg: Config = request.app[_CONFIG_KEY]
+    method = request.method.upper()
+    path = request.path
+    has_query = bool(request.query)
+    # Determine body presence without trusting Content-Length alone.
+    has_body = bool(
+        request.can_read_body
+        or request.headers.get("Content-Length")
+        or request.headers.get("Transfer-Encoding")
+    )
+
+    try:
+        action = classify(method, path, has_query, has_body)

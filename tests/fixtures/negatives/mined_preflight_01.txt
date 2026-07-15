@@ -1,0 +1,4 @@
+`check()` is a PURE function: it takes an explicit `env` mapping, the `Config`,
+and a list of managed-settings file paths. No hidden reads of the real process
+env or the real filesystem in the hot path — `check_live()` is the thin wrapper
+that snapshots `os.environ` + the OS-default managed-settings paths and delegates.

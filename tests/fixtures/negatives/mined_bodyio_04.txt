@@ -1,0 +1,10 @@
+class BadEncoding(Exception):
+    """Unsupported Content-Encoding, or corrupt/undecodable compressed bytes."""
+
+class _RequestLike(Protocol):
+    headers: object
+
+    async def read(self) -> bytes: ...
+
+def _parse_encodings(header_value: str | None) -> list[str]:
+    """Split a possibly comma-listed Content-Encoding into ordered tokens.

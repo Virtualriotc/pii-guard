@@ -1,0 +1,8 @@
+    if not _base_url_is_proxy(env.get(BASE_URL_ENV), config):
+        reasons.append(
+            f"{BASE_URL_ENV} does not point at the loopback proxy on port {config.port}"
+        )
+
+    reasons.extend(_managed_override_reasons(managed_settings_paths or [], config))
+
+    return PreflightResult(ok=not reasons, reasons=reasons)

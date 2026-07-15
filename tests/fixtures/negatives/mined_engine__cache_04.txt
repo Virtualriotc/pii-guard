@@ -1,0 +1,25 @@
+    def detect(self, text: str, language: str = "de") -> Detection:
+        if not text:
+            # trivial + not worth a cache slot; defer to the engine (returns empty)
+            return self._engine.detect(text, language)
+        key = self._key(text, language)
+        with self._lock:
+            cached = self._cache.get(key)
+            if cached is not None:
+                self._cache.move_to_end(key)
+                self.hits += 1
+                return cached
+        # Miss: run the real (expensive) detection OUTSIDE the lock.
+        det = self._engine.detect(text, language)
+        # Never cache an incomplete (degraded) scan — retry it next turn.
+        if det.degraded:
+            with self._lock:
+                self.misses += 1
+            return det
+        with self._lock:
+            self._cache[key] = det
+            self._cache.move_to_end(key)
+            while len(self._cache) > self._maxsize:
+                self._cache.popitem(last=False)  # evict least-recently-used
+            self.misses += 1
+        return det

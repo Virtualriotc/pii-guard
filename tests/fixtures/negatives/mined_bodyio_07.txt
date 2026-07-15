@@ -1,0 +1,47 @@
+    def _run(_wbits: int) -> bytes:
+        dobj = zlib.decompressobj(_wbits)
+        out = bytearray()
+        compressed_len = len(data)
+        for i in range(0, compressed_len, _CHUNK):
+            if time.monotonic() > deadline:
+                raise BodyTooLarge("decompression timeout exceeded")
+            chunk = data[i : i + _CHUNK]
+            try:
+                out += dobj.decompress(chunk, cfg.max_expanded_bytes + 1 - len(out))
+            except zlib.error as exc:
+                raise BadEncoding(f"corrupt {encoding} stream") from exc
+            # Drain any buffered-but-capped output.
+            while dobj.unconsumed_tail:
+                if time.monotonic() > deadline:
+                    raise BodyTooLarge("decompression timeout exceeded")
+                try:
+                    out += dobj.decompress(
+                        dobj.unconsumed_tail, cfg.max_expanded_bytes + 1 - len(out)
+                    )
+                except zlib.error as exc:
+                    raise BadEncoding(f"corrupt {encoding} stream") from exc
+                if len(out) > cfg.max_expanded_bytes:
+                    raise BodyTooLarge("expanded body exceeds max_expanded_bytes")
+            if len(out) > cfg.max_expanded_bytes:
+                raise BodyTooLarge("expanded body exceeds max_expanded_bytes")
+            if (
+                len(out) > _RATIO_GATE_BYTES
+                and compressed_len > 0
+                and len(out) > compressed_len * cfg.max_expansion_ratio
+            ):
+                raise BodyTooLarge("expansion ratio exceeds max_expansion_ratio")
+        try:
+            out += dobj.flush()
+        except zlib.error as exc:
+            raise BadEncoding(f"corrupt {encoding} stream") from exc
+        if len(out) > cfg.max_expanded_bytes:
+            raise BodyTooLarge("expanded body exceeds max_expanded_bytes")
+        if (
+            len(out) > _RATIO_GATE_BYTES
+            and compressed_len > 0
+            and len(out) > compressed_len * cfg.max_expansion_ratio
+        ):
+            raise BodyTooLarge("expansion ratio exceeds max_expansion_ratio")
+        if not dobj.eof:
+            raise BadEncoding(f"incomplete {encoding} stream")
+        return bytes(out)

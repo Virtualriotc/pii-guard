@@ -1,0 +1,16 @@
+Fail-closed: a non-JSON body, an unexpected shape, a masker error, or any
+exception -> BLOCK, never forward raw.
+"""
+
+from __future__ import annotations
+
+import base64
+import binascii
+import json
+import re
+from typing import Any
+
+from .config import Config
+from .contract import Detection, Engine, EntityKind, MaskResult, ProxyDecision
+from .masker import StatelessMasker
+from .policy import PolicySignals, decide

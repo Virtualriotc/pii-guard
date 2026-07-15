@@ -1,0 +1,5 @@
+        # action == MASK: read body safely, then run the transformer.
+        try:
+            body = await read_body_safe(request, cfg)
+        except (BodyTooLarge, BadEncoding) as exc:
+            return _block_response(f"blocked: {type(exc).__name__}")

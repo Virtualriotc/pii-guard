@@ -1,0 +1,12 @@
+    # --- base64 -> binary fail-closed threshold ---
+    # A base64/hex candidate that decodes to non-UTF-8 bytes and is not safely
+    # decompressible is hard-blocked ONLY when there is real evidence of concealed
+    # data: a known compression/image magic, OR a decoded length above this many
+    # bytes (enough to plausibly hide content). A SHORT magic-less decode — a
+    # 40-char hex git SHA (~30 bytes), an MD5 (24), an unhyphenated UUID (24), a
+    # base64 nonce — is not a concealment vector and is forwarded, not blocked
+    # (git log/show output is full of SHAs and was false-blocking every turn).
+    # Residual, flagged for re-audit: a deliberately raw-deflated (headerless, no
+    # magic) PII string under this size would slip — an adversarial, non-accidental
+    # case outside the guard's accidental/indirect-leak frame. Lower to tighten.
+    max_binary_decode_bytes: int = 64

@@ -1,0 +1,17 @@
+    if data[:2] == _GZIP_MAGIC:
+        encoding = "gzip"
+    elif data[:2] in _ZLIB_MAGIC:
+        encoding = "deflate"  # zlib-wrapped; bodyio tries zlib then raw deflate
+    else:
+        return None
+    deadline = time.monotonic() + (config.decompress_timeout_ms / 1000.0)
+    try:
+        inflated = bodyio._decompress_one(data, encoding, config, deadline)
+    except Exception:
+        # Cap violation / corrupt stream / any error -> not safely decompressible;
+        # return None so the caller fails closed (blocks the blob).
+        return None
+    try:
+        return inflated.decode("utf-8")
+    except UnicodeDecodeError:
+        return None  # decompressed to non-text (nested/binary) -> caller blocks

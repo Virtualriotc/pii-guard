@@ -1,0 +1,15 @@
+The penalty is a nudge, not a gate: it only lowers a score. Whether the span
+survives is decided by the threshold afterwards, so recall on strong detections is
+preserved.
+
+RECALL GUARDRAILS (never trade a real detection):
+  * Penalty applies to PERSON/ORG only — SECRET + structured kinds untouched.
+  * Penalty is bounded so a ~0.998 real name stays above the PERSON floor even in
+    a code context (tested).
+  * A real name in normal prose (no code cue) is never penalized.
+  * Score never goes negative.
+"""
+
+from __future__ import annotations
+
+import re

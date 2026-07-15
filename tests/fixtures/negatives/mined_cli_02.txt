@@ -1,0 +1,6 @@
+# --------------------------------------------------------------------------- #
+# `pii-guard init` — first-run setup so ANYONE can install and use the guard.  #
+# Downloads the NER model ONCE (network allowed), writes a default config,     #
+# prints the exact shell exports, then verifies end-to-end (canary + preflight)#
+# reusing onboarding.py / preflight.py / config.py.                            #
+# --------------------------------------------------------------------------- #

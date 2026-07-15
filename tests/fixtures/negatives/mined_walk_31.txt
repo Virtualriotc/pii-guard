@@ -1,0 +1,15 @@
+    def _scan_parsed(self, node: Any) -> None:
+        """Recurse a parsed sub-document applying key-name rules + PII scan."""
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if isinstance(k, str) and k.strip().lower() in _SECRET_KEY_NAMES:
+                    self.key_name_secret = True
+                self._scan_parsed(v)
+        elif isinstance(node, list):
+            for v in node:
+                self._scan_parsed(v)
+        elif isinstance(node, str):
+            det = self._detect(node)
+            self._note(det)
+            if det.has_secret:
+                self.kinds.add(EntityKind.SECRET)

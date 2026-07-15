@@ -1,0 +1,11 @@
+Append-only with an advisory file lock (fcntl.flock) so concurrent proxy
+workers can't interleave partial lines. Parent directories are created on first
+write. Default location: `~/.local/state/pii-guard/audit.jsonl` (XDG state dir).
+
+The schema is FIXED: `record()` accepts only the six fields. There is no
+parameter through which a body/header/value could be passed. `counts_by_kind`
+keys are coerced to their string names (accepting `EntityKind` or `str`) and
+values to `int`; anything non-conforming is dropped rather than serialized raw.
+"""
+
+from __future__ import annotations

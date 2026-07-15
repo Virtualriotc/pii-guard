@@ -1,0 +1,11 @@
+    Only such an exact match is skipped from scanning (a fast, FP-free pass for the
+    real protocol discriminators). Anything else under role/type/media_type — an
+    email, an IBAN, a name, a secret — is scanned. Case-insensitive on the enum
+    lookup; leading/trailing whitespace is ignored.
+    """
+    if key is None or not isinstance(value, str):
+        return False
+    allowed = _PROTOCOL_ENUM_BY_KEY.get(key.strip().lower())
+    if allowed is None:
+        return False
+    return value.strip().lower() in allowed

@@ -1,0 +1,12 @@
+def _set_test_upstream_host(host: str | None) -> None:
+    """TEST-ONLY: allow a loopback fake-upstream host through the allowlist."""
+    global _TEST_EXTRA_HOST
+    _TEST_EXTRA_HOST = host
+
+def _upstream_allowed(host: str) -> bool:
+    if host in _ALLOWED_UPSTREAM_HOSTS:
+        return True
+    return _TEST_EXTRA_HOST is not None and host == _TEST_EXTRA_HOST
+
+def _session_key_from_request(request: web.Request) -> bytes:
+    """Best-effort session id -> raw key bytes.

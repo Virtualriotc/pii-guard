@@ -1,0 +1,9 @@
+def record(
+    endpoint: str,
+    action: str,
+    counts_by_kind: dict,
+    latency_ms: float,
+    mode: str,
+    path: str | os.PathLike[str] | None = None,
+) -> None:
+    """Append one audit line. Writes ONLY the six allowed fields.

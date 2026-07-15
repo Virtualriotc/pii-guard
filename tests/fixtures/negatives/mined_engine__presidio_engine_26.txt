@@ -1,0 +1,2 @@
+    def _run_gliner(self, text: str) -> tuple[list[Span], bool]:
+        """Run GLiNER with a bounded health-check + ONE retry on transient failure.

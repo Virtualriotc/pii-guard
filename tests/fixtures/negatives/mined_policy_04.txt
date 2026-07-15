@@ -1,0 +1,6 @@
+    kinds: frozenset[EntityKind]  # every kind detected anywhere in the request
+    bulk: bool  # CSV/TSV or JSON-array with >= bulk_min_records PII-bearing rows
+    high_risk_bytes: bool  # a scanned node >= high_risk_min_bytes carrying ANY PII
+    base64_pii: bool  # a base64 blob decoded to content that contained PII
+    base64_binary: bool = False  # a base64 blob decoded to unscannable binary bytes
+    degraded: bool = False  # a detector ran incomplete (recognizer/NER failure)

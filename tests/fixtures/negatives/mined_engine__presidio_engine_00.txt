@@ -1,0 +1,3 @@
+"""PresidioEngine — the warm, in-process detection engine (W2).
+
+Three layers, run per `detect(text)` call, results merged into one `Detection`:

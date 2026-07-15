@@ -1,0 +1,15 @@
+All interactive I/O and side effects are INJECTED (`ask`, `emit`, `masker_fn`,
+`preflight_fn`, `env_writer`) so this is unit-testable and, in tests, touches no
+real shell/env/filesystem. The default `env_writer`/`preflight_fn` wire the real
+ones for live use.
+
+This module NEVER prints a raw PII value: the canary reports pass/fail only.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Callable
+
+from .config import Config
+from .preflight import PreflightResult, check_live

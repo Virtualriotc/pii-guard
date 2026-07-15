@@ -1,0 +1,17 @@
+Warm-loaded at construction: the NER model is loaded once in __init__ and warmed
+with a dummy inference so the first real call is fast.
+
+Never loads Presidio LMRecognizer / RemoteRecognizer (would call an external
+LLM). No I/O beyond the one-time model load. No PII value is logged.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import logging
+import os
+
+# Enforce offline model loading before any HF import happens downstream.
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")

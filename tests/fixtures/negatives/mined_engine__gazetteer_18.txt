@@ -1,0 +1,6 @@
+# Split a token on the dotted/snake/hyphen joiners a real name gets disguised by
+# in Claude Code payloads (`klara_vogelsang`, `klara.vogelsang`, `klara-vogelsang`).
+_NAME_JOINER_RE = re.compile(r"[._\-]+")
+
+def is_known_name(text: str) -> bool:
+    """True iff `text` resolves to a known German name.

@@ -1,0 +1,7 @@
+"""FIX 3 — a bounded LRU cache over the expensive, deterministic detect() call.
+
+Claude Code re-sends the ENTIRE conversation history every turn, so on turn N the
+proxy re-scans N-1 turns of already-seen node text. Detection (Presidio regex +
+GLiNER NER) is the dominant per-turn cost; the SAME node text always yields the
+SAME spans, so `detect(text, language)` is a pure, key-independent function that
+can be memoised.

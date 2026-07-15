@@ -1,0 +1,13 @@
+# Two clean PRESETS:
+#   standard (DEFAULT) — mask open-class (PERSON/LOCATION/ORG/ADDRESS) and all
+#     structured PII; HARD-BLOCK only the un-maskable: SECRET, bulk/tabular PII,
+#     images with OCR off, and un-decodable/binary encoded blobs. A masked name is
+#     equally safe as a blocked one (the API sees a placeholder either way), so
+#     masking loses no API-exposure safety and restores usability on real Claude
+#     Code traffic (hard-blocking every contextual proper noun blocked ~every turn).
+#   strict (OPT-IN) — the paranoid posture: additionally HARD-BLOCK open-class
+#     (never forward a name the NER is only "somewhat sure" about).
+# Secrets + bulk/high-risk/encoded sources block in BOTH presets.
+# `PII_GUARD_MODE` (env) selects the preset per session. The individual
+# thresholds/flags below stay as advanced overrides on top of the preset.
+_VALID_MODES = frozenset({"strict", "standard"})

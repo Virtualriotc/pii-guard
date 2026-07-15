@@ -1,0 +1,12 @@
+    SECRET and all structured kinds are always kept. Preserves `degraded`.
+    """
+    if not det.spans:
+        return det
+    unambig = _merged_ranges(text, _UNAMBIGUOUS_PATTERNS)
+    ident = _merged_ranges(text, _IDENTIFIER_PATTERNS)
+    if not unambig and not ident:
+        return det
+
+    # Local import: thresholds imports contract only (no cycle); lazy so a config
+    # swap doesn't force a structural_filter reload.
+    from pii_guard.thresholds import STRUCTURAL_KEEP_THRESHOLD

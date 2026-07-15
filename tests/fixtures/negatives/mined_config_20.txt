@@ -1,0 +1,29 @@
+def validate_effective(cfg: Config) -> list[str]:
+    """Return human-readable problems for settings that REDUCE protection below the
+    safe default (empty list => safe). Each string names the setting, its risk, and
+    the safe value. Additive settings (`scan_system`/`scan_tools` only ADD scanning;
+    `entropy_secret` off is the safe default) are NOT problems — we only flag
+    permissive settings that could forward RAW PII to the API.
+    """
+    problems: list[str] = []
+    if not cfg.mask_images and cfg.images_when_off == "allow_log":
+        problems.append(
+            'images_when_off = "allow_log" with mask_images = false forwards RAW '
+            "image pixels to the API un-scanned (a name/ID on a screenshot leaks). "
+            'Fix: set images_when_off = "block" (or enable mask_images = true).'
+        )
+    if not cfg.block_high_risk_sources:
+        problems.append(
+            "block_high_risk_sources = false forwards bulk / large PII-bearing "
+            "sources (e.g. a customer export) instead of blocking them. "
+            "Fix: set block_high_risk_sources = true."
+        )
+    _binary_default = Config.__dataclass_fields__["max_binary_decode_bytes"].default
+    if cfg.max_binary_decode_bytes > _binary_default:
+        problems.append(
+            f"max_binary_decode_bytes = {cfg.max_binary_decode_bytes} is above the "
+            f"default {_binary_default}: a larger undecodable-binary blob (compressed "
+            "/ raw bytes we cannot scan for PII) would be FORWARDED instead of "
+            f"blocked. Fix: set max_binary_decode_bytes <= {_binary_default}."
+        )
+    return problems

@@ -1,0 +1,12 @@
+    if config_path.exists():
+        emit(f"  CONFIG: exists at {config_path} — left unchanged.")
+        return
+    config_path.parent.mkdir(parents=True, exist_ok=True)
+    config_path.write_text(DEFAULT_CONFIG_TOML, encoding="utf-8")
+    emit(f"  CONFIG: wrote defaults to {config_path}.")
+
+def _build_canary_masker(config) -> Callable[[str], str]:
+    """A text->masked-text function over the REAL engine + masker (for the canary)."""
+    from .engine import PresidioEngine
+    from .masker import StatelessMasker
+    from .session import session_key_for

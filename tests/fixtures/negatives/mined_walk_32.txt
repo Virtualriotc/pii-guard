@@ -1,0 +1,19 @@
+    def _count_bulk_json(self, node: Any) -> None:
+        """A JSON array (or a dict wrapping one) with >= bulk_min_records PII rows."""
+        arrays: list[list] = []
+        if isinstance(node, list):
+            arrays.append(node)
+        elif isinstance(node, dict):
+            for v in node.values():
+                if isinstance(v, list):
+                    arrays.append(v)
+        for arr in arrays:
+            pii_rows = 0
+            for row in arr:
+                if not isinstance(row, (dict, list, str)):
+                    continue
+                blob = json.dumps(row, ensure_ascii=False) if not isinstance(row, str) else row
+                if self._detect(blob).spans:
+                    pii_rows += 1
+            if pii_rows >= self.config.bulk_min_records:
+                self.bulk = True

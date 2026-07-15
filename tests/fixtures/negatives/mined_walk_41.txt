@@ -1,0 +1,12 @@
+    if not isinstance(parsed, (dict, list)):
+        return ProxyDecision(
+            action="block",
+            masked_body=None,
+            reason="blocked: unexpected top-level JSON shape (fail-closed)",
+            counts={},
+        )
+
+    try:
+        agg = _Aggregator(engine, masker, session_key, config)
+        masked = _walk_and_mask(parsed, agg, top_level=True)
+        decision = decide(agg.signals(), config)

@@ -1,0 +1,13 @@
+        # MASK path: strip the query to the allowlist (no unmasked byte channel).
+        return await _forward(
+            request,
+            cfg,
+            method,
+            path,
+            body=decision.masked_body,
+            query_string=_allowlisted_query(request),
+        )
+
+    except Exception:
+        # Absolute backstop: anything unexpected -> block, never forward raw.
+        return _block_response("blocked: unexpected proxy error (fail-closed)", status=502)

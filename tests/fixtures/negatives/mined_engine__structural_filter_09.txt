@@ -1,0 +1,8 @@
+# A name segment: a simple Title-case word (`Klara`, `Vogelsang`, `Koch`) — a
+# leading capital followed by lowercase only (unicode letters, German umlauts) —
+# OR an ALL-CAPS word (`MUELLER`). NO digits, NO internal caps. This deliberately
+# EXCLUDES CamelCase (`EntityKind`) and lowercase words (`set_defaults`, `site`),
+# which are code tokens, not human names.
+_NAME_SEGMENT_RE = re.compile(r"^(?:[A-ZÄÖÜ][a-zäöüß]+|[A-ZÄÖÜ]{2,})$")
+# Split a span into its dotted/snake/hyphen/slash segments for name-shape testing.
+_SEGMENT_SPLIT_RE = re.compile(r"[._\-/]+")

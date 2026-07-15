@@ -1,0 +1,3 @@
+# --- images / OCR (onboarding sets these) ---
+mask_images = false                      # true = OCR images locally and mask; false = block image requests
+images_when_off = "block"                # when mask_images is false: "block" | "allow_log" (allow_log leaks pixels — avoid)

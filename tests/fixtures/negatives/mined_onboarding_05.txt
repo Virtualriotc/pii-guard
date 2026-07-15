@@ -1,0 +1,13 @@
+    Real persistence (shell rc / Claude settings.json) is wired at integration;
+    kept trivial here so the module has no import-time side effects and tests
+    always inject their own recorder. Live onboarding overrides this.
+    """
+    raise NotImplementedError(
+        "inject an env_writer that persists to the shell / Claude settings"
+    )
+
+def _default_preflight(config: Config) -> PreflightResult:
+    return check_live(config)
+
+def _is_yes(answer: str) -> bool:
+    return answer.strip().lower() in ("y", "yes", "j", "ja")

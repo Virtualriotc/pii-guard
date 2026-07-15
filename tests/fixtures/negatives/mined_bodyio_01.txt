@@ -1,0 +1,10 @@
+Fail-closed by construction: a decompression bomb, an unsupported/unknown
+`Content-Encoding`, or nesting beyond `max_decode_depth` RAISES instead of
+allocating unbounded memory. Decompression is INCREMENTAL — we feed the
+compressed stream in chunks and abort the moment the running expanded size (or,
+once non-trivial, the expansion ratio) crosses a cap, so a tiny gzip that would
+expand to gigabytes never materializes.
+
+Public API (imported by the proxy):
+    read_body_safe(request, config) -> bytes
+    BodyTooLarge, BadEncoding  (raised on cap/format violations)

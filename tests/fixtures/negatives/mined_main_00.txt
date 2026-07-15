@@ -1,0 +1,3 @@
+"""Runnable entrypoint — wires the real guard and starts the proxy.
+
+`python -m pii_guard` (or `pii_guard.main:main`):

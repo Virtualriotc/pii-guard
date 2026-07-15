@@ -1,0 +1,11 @@
+from .config import Config
+from .contract import Engine, ProxyDecision
+from .masker import StatelessMasker
+from .session import session_key_for
+from .walk import redact_json
+
+def make_transformer(
+    engine: Engine, config: Config, masker: StatelessMasker | None = None
+) -> Callable[[bytes, dict], ProxyDecision]:
+    """Build the proxy request transformer bound to a warm engine + config."""
+    _masker = masker or StatelessMasker()

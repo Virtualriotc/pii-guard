@@ -1,0 +1,16 @@
+Checks:
+  1. CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC == "1"   (feedback/nonessential off)
+  2. CLAUDE_CODE_ENABLE_TELEMETRY is NOT "1"           (telemetry not force-on)
+  3. ANTHROPIC_BASE_URL resolves to the loopback proxy on config.port
+  4. No managed-settings file overrides ANTHROPIC_BASE_URL to a non-proxy URL
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from urllib.parse import urlparse
+
+from .config import Config

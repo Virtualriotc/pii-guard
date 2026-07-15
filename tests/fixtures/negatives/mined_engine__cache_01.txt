@@ -1,0 +1,11 @@
+SAFETY (why this can't cause a leak):
+  - The cache maps `sha256(text)+language -> Detection` — the KEY-INDEPENDENT,
+    deterministic detection spans ONLY. It NEVER caches masked output, a session
+    key, a policy decision, or anything session-scoped.
+  - Masking and policy always re-run DOWNSTREAM from the (cached) spans with the
+    CURRENT session key. A cache hit returns the identical span set a fresh scan
+    would produce, so it can never skip a detection or change a decision.
+  - A DEGRADED detection (incomplete scan — a recognizer threw / NER was down) is
+    NEVER cached, so a transient failure is retried next turn (fail-closed intact).
+  - sha256 keys (not raw text) bound key memory and never expose raw PII as a dict
+    key; the Detection value holds spans in-process only (never logged/forwarded).

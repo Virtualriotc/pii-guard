@@ -1,0 +1,12 @@
+        `degraded` is True when the NER backend is unavailable ("none") for
+        non-empty text (we could not run open-class detection at all) or when the
+        NER inference raised — either way we CANNOT clear open-class PII, so the
+        request must fail closed (HIGH #5).
+        """
+        if self._ner_backend == "gliner":
+            return self._run_gliner(text)
+        if self._ner_backend == "spacy":
+            return self._run_spacy(text)
+        # No NER backend: open-class detection did not run. Non-empty text can
+        # carry a name we cannot see -> degraded (fail closed).
+        return [], bool(text.strip())

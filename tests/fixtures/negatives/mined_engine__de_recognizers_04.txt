@@ -1,0 +1,12 @@
+# Common German street-name suffixes. ADDRESS is pattern/context only.
+_STREET_SUFFIXES = (
+    "strasse", "straße", "str", "weg", "allee", "platz", "gasse", "ring",
+    "damm", "ufer", "steig", "hof", "chaussee",
+)
+# A capitalised word ending in a street suffix, optionally followed by a house
+# number, optionally followed by a 5-digit PLZ + city. Recall-oriented.
+_STREET_ALT = "|".join(_STREET_SUFFIXES)
+_ADDRESS_REGEX = (
+    r"\b[A-ZÄÖÜ][a-zäöüß]+(?:" + _STREET_ALT + r")\s*\d{1,4}[a-zA-Z]?"
+    r"(?:\s*,?\s*\d{5}\s+[A-ZÄÖÜ][a-zäöüß]+)?"
+)

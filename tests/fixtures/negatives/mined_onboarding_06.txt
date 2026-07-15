@@ -1,0 +1,14 @@
+def run_onboarding(
+    config: Config,
+    ask: AskFn,
+    emit: EmitFn,
+    masker_fn: MaskerFn,
+    preflight_fn: PreflightFn = _default_preflight,
+    env_writer: EnvWriter = _default_env_writer,
+    canary_value: str = DEFAULT_CANARY_IBAN,
+) -> OnboardingResult:
+    """Run first-run onboarding. Returns an `OnboardingResult`.
+
+    Never prints a raw PII value. Returns `protected=False` on any failure.
+    """
+    emit("PII Guard onboarding — locking Claude Code behind the local proxy.")

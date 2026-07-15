@@ -1,0 +1,6 @@
+import argparse
+import os
+from pathlib import Path
+from typing import Callable, Sequence
+
+EmitFn = Callable[[str], None]

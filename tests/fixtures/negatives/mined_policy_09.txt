@@ -1,0 +1,15 @@
+    # 1. Bulk / oversized / base64-to-PII sources block in BOTH modes if they
+    #    carry any PII at all. (block_high_risk_sources gates the size/bulk arms.)
+    if config.block_high_risk_sources:
+        if signals.bulk:
+            return PolicyDecision("block", "blocked: bulk/tabular PII source")
+        if signals.high_risk_bytes:
+            return PolicyDecision(
+                "block", f"blocked: oversized content (>= {config.high_risk_min_bytes} bytes) with PII"
+            )
+        if signals.base64_pii:
+            return PolicyDecision("block", "blocked: encoded blob decoding to PII")
+        if signals.base64_binary:
+            return PolicyDecision(
+                "block", "blocked: base64 blob decoding to unscannable binary (fail-closed)"
+            )

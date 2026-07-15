@@ -1,0 +1,5 @@
+Hard invariants:
+  - Binds loopback only (`127.0.0.1`).
+  - Upstream host allowlist (production: `api.anthropic.com`).
+  - NO logging of headers or bodies, ever.
+  - No un-masking of responses.

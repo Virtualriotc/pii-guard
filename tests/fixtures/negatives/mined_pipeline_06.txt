@@ -1,0 +1,5 @@
+    def _transform(body: bytes, ctx: dict) -> ProxyDecision:
+        started = time.monotonic()
+        endpoint = ctx.get("path", "") if isinstance(ctx, dict) else ""
+        mode = config.resolved_mode()
+        decision: ProxyDecision

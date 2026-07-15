@@ -1,0 +1,14 @@
+"""German-specific custom recognizers not shipped by Presidio.
+
+Presidio already ships DE_TAX_ID (ISO 7064 checksum), DE_VAT_ID, DE_ID_CARD,
+DE_PLZ. This module adds what it lacks:
+
+  * BIC  — ISO 9362 bank identifier (pattern only; no shipped checksum). The
+           length + structure are strict enough to be near-precise.
+  * ADDRESS — a German street-suffix booster (pattern/context only; the plan is
+           explicit that ADDRESS has no checksum and leans on context).
+
+Both are PATTERN/CONTEXT ONLY. We do NOT claim checksum validation for them.
+"""
+
+from __future__ import annotations

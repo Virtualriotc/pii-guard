@@ -1,0 +1,13 @@
+# Enforce offline model loading before ANY heavy import chain (transformers/gliner)
+# is triggered by importing the engine below. Local-only is a hard constraint.
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+
+def main() -> None:
+    from .config import load_config
+    from .engine import CachedEngine, PresidioEngine
+    from .pipeline import build_transformer
+    from .proxy import run_proxy, set_request_transformer
+
+    config = load_config()

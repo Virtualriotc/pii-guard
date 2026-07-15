@@ -1,0 +1,15 @@
+    Public so the walk can decide which flagged nodes need human review (a node
+    carrying only mask-class PII never forces a block, so it needn't be reviewed).
+    """
+    if config.resolved_mode() != "strict":
+        # STANDARD (default): open-class is masked, so only SECRET hard-blocks.
+        return frozenset({EntityKind.SECRET})
+    resolved: set[EntityKind] = set()
+    for name in config.block_kinds:
+        try:
+            resolved.add(EntityKind(name))
+        except ValueError:
+            # Unknown kind name in config -> ignore (SECRET is always covered).
+            continue
+    resolved.add(EntityKind.SECRET)  # secrets always block, regardless of config
+    return frozenset(resolved)

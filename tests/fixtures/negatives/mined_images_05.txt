@@ -1,0 +1,13 @@
+def _is_image_block(node: object) -> bool:
+    """True iff `node` is an image block ({"type":"image", "source":{"data":...}}).
+
+    We treat any dict with type=="image" OR a nested source.data pair as an image
+    block, so a screenshot hiding in a tool_result content array (or anywhere
+    else) is still policed (CRITICAL #3).
+    """
+    if not isinstance(node, dict):
+        return False
+    if node.get("type") == "image":
+        return True
+    src = node.get("source")
+    return isinstance(src, dict) and isinstance(src.get("data"), str)

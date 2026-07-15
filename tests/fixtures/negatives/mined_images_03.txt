@@ -1,0 +1,18 @@
+# ocr_fn(base64_data, media_type) -> OcrResult
+OcrFn = Callable[[str, str], "OcrResult"]
+# mask_fn(text) -> masked_text  (the real masker; a stand-in in tests)
+MaskFn = Callable[[str], str]
+
+# Below this OCR confidence we cannot trust the transcript -> fail closed.
+MIN_OCR_CONFIDENCE = 0.6
+
+@dataclass(frozen=True)
+class OcrResult:
+    """The output of a pluggable OCR backend for a single image."""
+
+    text: str
+    confidence: float  # 0..1
+
+@dataclass(frozen=True)
+class ImageDecision:
+    """What to do with a request that (may) contain image blocks.

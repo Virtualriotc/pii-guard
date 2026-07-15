@@ -1,0 +1,8 @@
+    # (b) write ~/.config/pii-guard/config.toml from defaults if absent.
+    emit("[2/4] config")
+    _write_config_if_absent(emit, cfg_path)
+    config = load_config(cfg_path)
+    # A pre-existing config.toml is left unchanged — but it must not be UNSAFE.
+    # Validate the EFFECTIVE config and refuse to PASS if any setting reduces
+    # protection (e.g. allow_log forwards raw pixels).
+    config_problems = validate_effective(config)

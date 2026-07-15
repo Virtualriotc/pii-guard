@@ -1,0 +1,9 @@
+    def mask_string(self, text: str, source: str | None = None) -> str:
+        """Scan a string; record signals; return the masked string.
+
+        Also runs the sub-parsers (JSON / dotenv / CSV / URL-query) and base64
+        scan for their SIDE EFFECTS (signals), while the primary literal-text
+        scan is what actually removes verbatim PII from the returned string.
+
+        `source` is the dict key this string sits under (used only to route image
+        `data` payloads to the image policy in `_scan_base64`).

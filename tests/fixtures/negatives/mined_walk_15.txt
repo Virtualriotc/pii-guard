@@ -1,0 +1,9 @@
+    Detects gzip/zlib magic and inflates within the SAME DoS caps as the proxy
+    body path (max_expanded_bytes / ratio / timeout via `bodyio._decompress_one`).
+    Returns the decompressed UTF-8 text on success, or None if `data` is not
+    (safely) gzip/zlib — in which case the caller fails closed (blocks). This lets
+    `base64(gzip("...PII..."))` be inflated and scanned instead of silently passed.
+    """
+    import time
+
+    from . import bodyio

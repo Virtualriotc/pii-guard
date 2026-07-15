@@ -1,0 +1,5 @@
+    RECALL FIX (CRITICAL A/B): a name-shaped span (Title/Upper-case segments, no
+    digits — `Klara.Vogelsang`, `klara_vogelsang`, a capitalized segment inside a
+    path like `/home/Erika.Mustermann/`) SURVIVES even when it overlaps the
+    dotted-identifier or path regex; a Title-case span immediately followed by `(`
+    or `=` (a call/assignment) is still code and drops.

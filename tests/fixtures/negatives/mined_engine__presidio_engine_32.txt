@@ -1,0 +1,2 @@
+def _chunk(text: str, size: int, overlap: int) -> list[tuple[int, str]]:
+    """Split `text` into (offset, chunk) windows <= `size` chars with `overlap`.

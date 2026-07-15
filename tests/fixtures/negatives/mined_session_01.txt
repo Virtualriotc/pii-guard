@@ -1,0 +1,19 @@
+Security notes:
+  - The master secret never leaves the process except as the on-disk file, which
+    is created with 0600 and an exclusive open (no clobber of an existing one).
+  - Session ids and derived keys are never logged.
+"""
+
+from __future__ import annotations
+
+import hmac
+import os
+from hashlib import sha256
+from pathlib import Path
+
+DEFAULT_SECRET_PATH = Path.home() / ".config" / "pii-guard" / ".master_secret"
+
+_SECRET_BYTES = 32
+
+def _load_or_create_master_secret(path: Path) -> bytes:
+    """Return the master secret, creating a fresh 0600 file on first use.

@@ -1,0 +1,13 @@
+def run_proxy(cfg: Config | None = None) -> None:
+    """Run the proxy on loopback (blocking). Reads config from TOML if not given."""
+    if cfg is None:
+        from .config import load_config
+
+        cfg = load_config()
+    port = int(os.environ.get("PII_GUARD_PORT", cfg.port))
+    app = build_app(cfg)
+    # loopback ONLY — bind host is a hard invariant, never from config.
+    web.run_app(app, host=cfg.bind_host, port=port, print=None)
+
+if __name__ == "__main__":
+    run_proxy()

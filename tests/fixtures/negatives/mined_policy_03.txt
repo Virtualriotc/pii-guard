@@ -1,0 +1,3 @@
+@dataclass(frozen=True)
+class PolicySignals:
+    """Aggregated, value-free detection signals from the structure walk."""

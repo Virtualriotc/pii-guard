@@ -1,0 +1,5 @@
+        Returns a blocked MaskResult on the FIRST secret encountered (fail
+        closed). Otherwise returns the masked text with per-kind audit counts.
+        No raw value ever appears in `block_reason`.
+        """
+        counts: dict[EntityKind, int] = {}

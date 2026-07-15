@@ -1,0 +1,10 @@
+    # mask_images == True -> OCR path. No OCR backend supplied -> fail closed.
+    if ocr_fn is None:
+        return _block_decision(
+            "blocked: image masking enabled but no OCR backend available", n
+        )
+    if mask_fn is None:
+        # No masker to sanitize the transcript -> we cannot safely forward text.
+        return _block_decision(
+            "blocked: image masking enabled but no masker available", n
+        )

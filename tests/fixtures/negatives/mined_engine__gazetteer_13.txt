@@ -1,0 +1,15 @@
+def strip_denylist_noise(det: Detection, text: str | None = None) -> Detection:
+    """Drop OPEN-CLASS spans whose text exactly matches a deny word.
+
+    SECRET + structured kinds are never touched. Preserves `degraded`.
+    """
+    if not det.spans:
+        return det
+    kept = tuple(
+        sp
+        for sp in det.spans
+        if sp.kind not in _SUPPRESSIBLE or not is_denied(sp.text)
+    )
+    if len(kept) == len(det.spans):
+        return det
+    return Detection(spans=kept, degraded=det.degraded)

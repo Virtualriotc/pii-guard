@@ -1,0 +1,11 @@
+from pii_guard.contract import Detection, EntityKind, Span
+
+# Code / model cues that mark a span as likely-non-person context. Whole-word,
+# case-insensitive. Kept tight: these are strong code/ML signals, not prose words.
+CODE_CUES: frozenset[str] = frozenset(
+    {
+        "import", "class", "def", "function", "return", "lambda", "async",
+        "await", "yield", "model", "gpt", "llama", "mistral", "gemini",
+        "tensor", "torch", "numpy", "recognizer", "handler", "parser",
+    }
+)

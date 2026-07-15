@@ -1,0 +1,14 @@
+    def signals(self) -> PolicySignals:
+        kinds = set(self.kinds)
+        if self.key_name_secret:
+            kinds.add(EntityKind.SECRET)
+        return PolicySignals(
+            kinds=frozenset(kinds),
+            bulk=self.bulk,
+            high_risk_bytes=self.high_risk_bytes,
+            base64_pii=self.base64_pii,
+            base64_binary=self.base64_binary,
+            degraded=self.degraded,
+        )
+
+    # -- string handling --------------------------------------------------

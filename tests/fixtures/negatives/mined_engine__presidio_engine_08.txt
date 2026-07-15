@@ -1,0 +1,14 @@
+# Map Presidio predefined-recognizer entity names -> our EntityKind.
+_PRESIDIO_ENTITY_MAP = {
+    "IBAN_CODE": EntityKind.IBAN,
+    "CREDIT_CARD": EntityKind.CREDIT_CARD,
+    "DE_TAX_ID": EntityKind.DE_TAX_ID,
+    "EMAIL_ADDRESS": EntityKind.EMAIL,
+    "PHONE_NUMBER": EntityKind.PHONE,
+    "DE_VAT_ID": EntityKind.DE_VAT_ID,
+    "DE_ID_CARD": EntityKind.DE_ID_CARD,
+    "DE_PLZ": EntityKind.DE_PLZ,
+    "BIC": EntityKind.BIC,
+    "ADDRESS": EntityKind.ADDRESS,
+    "SECRET": EntityKind.SECRET,
+}

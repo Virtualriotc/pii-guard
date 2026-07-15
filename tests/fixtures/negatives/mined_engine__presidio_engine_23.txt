@@ -1,0 +1,4 @@
+    def _gliner_infer(self, texts: list[str]) -> list[list[dict]]:
+        """Raw GLiNER inference over `texts`. May raise (caller handles retry)."""
+        assert self._gliner is not None
+        import warnings

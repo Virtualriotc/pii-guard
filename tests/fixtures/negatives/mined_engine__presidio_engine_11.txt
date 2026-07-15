@@ -1,0 +1,17 @@
+    `entropy_secret` (default off) enables the Shannon-entropy backstop; by
+    default only KNOWN credential shapes (prefix/PEM/kv) hard-block as SECRET.
+    """
+    recs: list[EntityRecognizer] = [
+        IbanRecognizer(supported_language=language),
+        CreditCardRecognizer(supported_language=language),
+        DeTaxIdRecognizer(supported_language=language),
+        EmailRecognizer(supported_language=language),
+        PhoneRecognizer(supported_language=language),
+        DeVatIdRecognizer(supported_language=language),
+        DeIdCardRecognizer(supported_language=language),
+        DePlzRecognizer(supported_language=language),
+        BicRecognizer(supported_language=language),
+        DeAddressRecognizer(supported_language=language),
+    ]
+    recs.extend(secret_recognizers(language, entropy=entropy_secret))
+    return recs

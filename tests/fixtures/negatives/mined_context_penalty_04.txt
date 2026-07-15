@@ -1,0 +1,5 @@
+def _has_code_cue(text: str) -> bool:
+    return _CUE_RE.search(text) is not None
+
+def apply_context_penalty(det: Detection, text: str) -> Detection:
+    """Lower PERSON/ORG scores when `text` contains a code cue.

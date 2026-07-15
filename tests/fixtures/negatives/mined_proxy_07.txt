@@ -1,0 +1,10 @@
+def _default_block_transformer(body: bytes, ctx: dict) -> ProxyDecision:
+    """Fail-closed baseline: no masker installed -> block ALL inference."""
+    return ProxyDecision(
+        action="block",
+        masked_body=None,
+        reason="blocked: masker not installed (fail-closed baseline)",
+        counts={},
+    )
+
+_request_transformer: Callable[[bytes, dict], ProxyDecision] = _default_block_transformer

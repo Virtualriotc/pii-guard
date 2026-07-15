@@ -1,0 +1,12 @@
+Calibration (measured on this engine — NOT the SOTA doc's guesses):
+  * PERSON — real German names score ~0.998; the FP tail after the deny-list sits
+    at 0.31–0.41. Floor **0.5** kills the low-confidence tail and keeps every real
+    name. This is the only meaningful raise.
+  * PHONE — the fixture phone scores exactly **0.40** on this engine. The SOTA doc
+    suggested PHONE≥0.8, but raising the floor above 0.40 would DROP a real phone
+    = a leak. So PHONE stays at 0.35 (BACKED OFF vs SOTA to protect recall).
+  * Checksummed + EMAIL (IBAN/EMAIL/DE_TAX_ID/CREDIT_CARD) score ~1.0 and are
+    near-100% precision already → kept LOW (0.3); no reason to risk their recall.
+  * DE_PLZ real fixture scores ~0.05, DE_VAT_ID/DE_ID_CARD ~0.5, BIC ~0.40 — each
+    floor is set at/below the real score so no real structured id is dropped.
+  * SECRET — floor **0.0**: a credential is NEVER thresholded away (fail closed).

@@ -1,0 +1,10 @@
+        res: MaskResult = self.masker.mask(text, det, self.session_key)
+        # A masker-forced block (secret span) is surfaced via signals; the string
+        # itself is irrelevant because policy will block the whole request.
+        if res.blocked:
+            self.kinds.add(EntityKind.SECRET)
+            return text  # not forwarded; whole request will be blocked
+        return res.text
+
+    def mask_scalar(self, value: object, source: str | None = None) -> object:
+        """Scan a NON-string scalar (int/float) by stringifying it (CRITICAL #2).

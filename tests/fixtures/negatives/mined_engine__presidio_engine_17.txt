@@ -1,0 +1,5 @@
+        spans: list[Span] = []
+        patt_spans, patt_degraded = self._run_patterns(text, language)
+        ner_spans, ner_degraded = self._run_ner(text)
+        spans.extend(patt_spans)
+        spans.extend(ner_spans)

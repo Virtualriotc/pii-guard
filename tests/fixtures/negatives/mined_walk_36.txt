@@ -1,0 +1,50 @@
+        `is_image_data` marks an image block's `data` payload, already governed by
+        the image policy (images.py). For those we still scan any decoded text for
+        PII, but do NOT fail-closed-block on binary bytes (that is the image
+        policy's call, not ours) — otherwise an opted-in allow_log image blocks.
+        """
+        for m in _B64_RE.finditer(text):
+            blob = m.group(0)
+            if len(blob) > self.config.max_expanded_bytes:
+                self.base64_pii = True  # oversized encoded blob -> fail closed
+                return
+            try:
+                decoded = base64.b64decode(blob, validate=True)
+            except (binascii.Error, ValueError):
+                continue
+            try:
+                decoded_text = decoded.decode("utf-8")
+            except UnicodeDecodeError:
+                # Non-UTF-8 bytes: could be compressed (try gzip/zlib, MEDIUM #7)
+                # or genuinely binary. We must NOT silently skip (CRITICAL #3) —
+                # an unscannable blob is fail-closed to a block.
+                inflated = _try_decompress(decoded, self.config)
+                if inflated is not None:
+                    det = self._detect(inflated)
+                    if det.spans:
+                        self.base64_pii = True
+                        return
+                    self._subscan(inflated)
+                    continue
+                # Binary / not-safely-decompressible. Fail-closed-block ONLY on real
+                # evidence of concealed data (CHANGE 2): a known compression/image
+                # magic (a stream/pixels we cannot scan), OR a decode large enough to
+                # plausibly hide content. A SHORT magic-less decode (a 40-char hex git
+                # SHA -> 30 bytes, an MD5/UUID/nonce) carries no scannable PII and must
+                # NOT block (git log/show output is full of SHAs). Image `data`
+                # payloads are owned by the image policy, never blocked here.
+                if is_image_data:
+                    continue
+                if (
+                    _has_binary_magic(decoded)
+                    or len(decoded) > self.config.max_binary_decode_bytes
+                ):
+                    self.base64_binary = True
+                    return
+                continue
+            det = self._detect(decoded_text)
+            if det.spans:
+                self.base64_pii = True
+                return
+            # recurse one level: base64 could wrap JSON/dotenv with key-name secrets
+            self._subscan(decoded_text)

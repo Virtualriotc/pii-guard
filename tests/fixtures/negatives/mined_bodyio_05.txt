@@ -1,0 +1,13 @@
+    Content-Encoding lists encodings in the order they were applied, so to decode
+    we reverse it (last applied is outermost = decoded first).
+    """
+    if not header_value:
+        return []
+    tokens = [t.strip().lower() for t in header_value.split(",") if t.strip()]
+    # 'identity' is a no-op; drop it.
+    tokens = [t for t in tokens if t != "identity"]
+    tokens.reverse()  # decode outermost first
+    return tokens
+
+def _decompress_one(data: bytes, encoding: str, cfg: Config, deadline: float) -> bytes:
+    """Incrementally decompress `data` for a single encoding, enforcing caps.

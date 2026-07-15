@@ -1,0 +1,15 @@
+@dataclass(frozen=True)
+class Span:
+    kind: EntityKind
+    start: int  # char offset into the scanned text
+    end: int
+    score: float  # 0..1 detector confidence
+    text: str  # the matched substring (used only in-process; never logged)
+
+@dataclass(frozen=True)
+class Detection:
+    spans: tuple[Span, ...]
+    # True iff detection could NOT run completely (a required recognizer threw,
+    # the NER backend is unavailable/crashed) — the span set is INCOMPLETE and
+    # must not be trusted. Policy fails closed (blocks) on a degraded detection.
+    degraded: bool = False

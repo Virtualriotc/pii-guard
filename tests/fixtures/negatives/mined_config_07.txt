@@ -1,0 +1,6 @@
+# --- decompression safety caps (DoS guards) ---
+max_compressed_bytes = 5000000           # reject request bodies larger than this before decompressing
+max_expanded_bytes = 50000000            # reject if decompression would exceed this many bytes
+max_expansion_ratio = 50                 # reject if expanded/compressed ratio exceeds this (bomb guard)
+max_decode_depth = 2                     # max nested decode/decompress levels before blocking
+decompress_timeout_ms = 2000             # CPU-time budget for a single decompression

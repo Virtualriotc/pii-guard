@@ -1,0 +1,13 @@
+def redact_json(
+    body: bytes,
+    engine: Engine,
+    masker: StatelessMasker,
+    session_key: bytes,
+    config: Config,
+) -> ProxyDecision:
+    """Walk, mask/collect, apply policy, and return a ProxyDecision.
+
+    There is NO per-node approval path: a detected block-class span or secret
+    ALWAYS forces a block. The guard keeps no approvable trust state on disk, so a
+    same-user model cannot forge a self-approval — a block is terminal by
+    construction. `session_key` is used only as the masker's HMAC key.

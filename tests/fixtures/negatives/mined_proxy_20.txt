@@ -1,0 +1,10 @@
+        if action == RouteAction.BLOCK:
+            # Drain any body so the connection closes cleanly; never forward it.
+            if has_body:
+                await request.read()
+            return _block_response("blocked: endpoint not allowlisted (fail-closed)")
+
+        if action == RouteAction.PASSTHROUGH:
+            # Bare safe GET/HEAD — no body, no transform. Policy guarantees no
+            # query on passthrough paths, so forward an empty query string.
+            return await _forward(request, cfg, method, path, body=None, query_string="")

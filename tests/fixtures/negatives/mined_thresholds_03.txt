@@ -1,0 +1,27 @@
+# Per-kind score floors. A span with score < floor[kind] is dropped.
+DEFAULT_THRESHOLDS: dict[EntityKind, float] = {
+    # open-class NER — PERSON is the only meaningful raise (names score ~0.998).
+    EntityKind.PERSON: 0.5,
+    # LOCATION/ORG left at the GLiNER working threshold: the spec says raise
+    # PERSON/PHONE only, and LOCATION recall (cities score 0.96–0.97) would still
+    # survive a raise, but we hold to the instruction and let the structural +
+    # deny + context levers carry LOCATION precision.
+    EntityKind.LOCATION: 0.35,
+    EntityKind.ORG: 0.35,
+    # structured — kept LOW. Each floor <= the lowest real-fixture score so no
+    # real id is dropped (DE_PLZ ~0.05 is the binding constraint).
+    EntityKind.IBAN: 0.3,
+    EntityKind.EMAIL: 0.3,
+    EntityKind.DE_TAX_ID: 0.3,
+    EntityKind.CREDIT_CARD: 0.3,
+    # PHONE fixture = 0.40 on this engine -> floor must be <= 0.40 (BACKED OFF vs
+    # the SOTA 0.8 suggestion, which would drop a real phone).
+    EntityKind.PHONE: 0.35,
+    EntityKind.DE_VAT_ID: 0.3,
+    EntityKind.DE_ID_CARD: 0.3,
+    EntityKind.DE_PLZ: 0.0,  # real PLZ scores ~0.05; do not threshold it away
+    EntityKind.BIC: 0.0,     # real BIC scores 0.40 = its FP score; can't gate it
+    EntityKind.ADDRESS: 0.3,
+    # SECRET is NEVER thresholded (fail closed).
+    EntityKind.SECRET: 0.0,
+}

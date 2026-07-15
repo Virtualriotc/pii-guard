@@ -1,0 +1,22 @@
+    Splits are nudged to the nearest whitespace before the hard boundary so a
+    token/name is not cut mid-word. Adjacent chunks overlap by `overlap` chars so
+    an entity straddling a boundary is still seen whole in one of them (the
+    overlap resolver then collapses the duplicate). Short text -> one chunk.
+    """
+    if len(text) <= size:
+        return [(0, text)]
+    out: list[tuple[int, str]] = []
+    start = 0
+    n = len(text)
+    while start < n:
+        end = min(start + size, n)
+        if end < n:
+            # back up to the last whitespace within the window (keep words whole)
+            ws = text.rfind(" ", start + size - overlap, end)
+            if ws > start:
+                end = ws
+        out.append((start, text[start:end]))
+        if end >= n:
+            break
+        start = max(end - overlap, start + 1)
+    return out

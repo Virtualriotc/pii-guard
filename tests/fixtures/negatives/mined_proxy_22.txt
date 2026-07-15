@@ -1,0 +1,12 @@
+        session_key = _session_key_from_request(request)
+        ctx: dict = {
+            "path": path,
+            "method": method,
+            "session_key": session_key,
+            "query_keys": sorted(request.query.keys()),
+        }
+        try:
+            decision = _request_transformer(body, ctx)
+        except Exception:
+            # Masker error -> fail closed. Never forward raw. (No detail logged.)
+            return _block_response("blocked: transformer error (fail-closed)")

@@ -1,0 +1,9 @@
+    # Warm engine construction (loads + primes the NER model once). Entropy-only
+    # SECRET hard-blocking is off by default (config.entropy_secret).
+    # Wrap in the bounded-LRU detect() cache (FIX 3): Claude Code re-sends the full
+    # history every turn, so most node text on turn N was already scanned on turn
+    # N-1. Only the key-independent detection spans are cached; masking + policy
+    # always re-run fresh with the current session key.
+    engine = CachedEngine(
+        PresidioEngine(config.language, entropy_secret=config.entropy_secret)
+    )

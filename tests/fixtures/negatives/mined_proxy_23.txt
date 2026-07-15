@@ -1,0 +1,10 @@
+        if decision.action != "forward" or decision.masked_body is None:
+            # If the transformer built the informative, value-free block body
+            # (types + counts + "not sent" + remedy), return it so Claude Code
+            # shows something actionable. Otherwise fall back to the bare reason.
+            block_body = ctx.get("block_body")
+            if isinstance(block_body, dict):
+                return web.json_response(block_body, status=403)
+            return _block_response(
+                decision.reason or "blocked: transformer denied (fail-closed)"
+            )

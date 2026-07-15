@@ -1,0 +1,12 @@
+    cfg_path = DEFAULT_CONFIG_PATH
+    cfg = load_config(cfg_path)
+    audit_path = audit._DEFAULT_AUDIT_PATH
+    print(
+        f"config: {cfg_path} ({'present' if cfg_path.exists() else 'defaults (no file)'})"
+    )
+    print(f"mode:   {cfg.resolved_mode()}")
+    print(
+        f"audit:  {audit_path} ({'present' if Path(audit_path).exists() else 'none yet'})"
+    )
+    print("blocks are terminal — no approve/allow/review mechanism by design.")
+    return 0

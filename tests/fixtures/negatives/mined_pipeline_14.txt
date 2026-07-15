@@ -1,0 +1,6 @@
+    return _transform
+
+# TODO(perf): safe per-node scan cache. A per-node detection cache would cut warm
+# latency on Claude Code's full-history re-sends, but a caching bug could skip a
+# scan (= a leak). Correctness first; add only as a later, separately-audited step
+# keyed on a canonicalized node hash with a proven no-skip invariant.

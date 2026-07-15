@@ -1,0 +1,12 @@
+  - a clear message: it was NOT sent to the API, which TYPES were detected, and
+    the remedy (remove/edit the flagged input, or change PII_GUARD_MODE / config);
+  - structured fields: detected TYPES + per-type COUNTS + the value-free reason.
+
+A block is TERMINAL. There is deliberately NO approve/allow affordance: a
+same-user model could forge any on-disk approval state, so the guard keeps none.
+
+`build(decision)` returns a plain dict (the proxy JSON-encodes it). It is asserted
+VALUE-FREE: no fixture PII substring ever appears in the output.
+"""
+
+from __future__ import annotations

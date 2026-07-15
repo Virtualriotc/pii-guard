@@ -1,0 +1,9 @@
+"""W6 audit log — append-only, provably leak-free (meta-plan §4.6).
+
+Every proxy decision writes EXACTLY ONE JSONL line carrying ONLY:
+
+    {ts, endpoint, action, counts_by_kind, latency_ms, mode}
+
+and NOTHING else. Never a body, never a header, never a PII value. Counts are
+per-entity-type integers — useful for compliance (what types, how many, blocks,
+latency, posture) while impossible to reverse into the original data.

@@ -1,0 +1,2 @@
+    def overlaps(sp: Span, ranges: list[tuple[int, int]]) -> bool:
+        return any(sp.start < e and s < sp.end for s, e in ranges)

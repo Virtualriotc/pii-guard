@@ -1,0 +1,15 @@
+    Presidio can emit overlapping spans; masking both would corrupt offsets.
+    We keep the first (leftmost / longest-at-same-start) and drop overlappers.
+    """
+    ordered = sorted(spans, key=lambda s: (s.start, -(s.end - s.start)))
+    kept: list[Span] = []
+    last_end = -1
+    for sp in ordered:
+        if sp.start < last_end:
+            continue  # overlaps a kept span -> drop
+        kept.append(sp)
+        last_end = sp.end
+    return kept
+
+class StatelessMasker:
+    """Implements the `Masker` protocol from `contract.py`."""

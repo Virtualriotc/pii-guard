@@ -1,0 +1,14 @@
+    # Multi-word product phrases GLiNER scores as ONE PERSON span (exact whole-
+    # span match, so a real two-word name is unaffected). Whack-a-mole is bounded:
+    # only obvious non-person product names go here; the rest is Step 4/5's job.
+    multiword = {
+        "claude code", "claude opus", "claude sonnet", "claude haiku",
+        "claude code's", "chat gpt", "github copilot",
+    }
+    deny.update(multiword)
+    return frozenset(deny)
+
+_DENYLIST = _build_denylist()
+
+def is_denied(text: str) -> bool:
+    """True iff the WHOLE trimmed span (case-insensitive) is a known non-PII word.

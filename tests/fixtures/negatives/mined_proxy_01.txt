@@ -1,0 +1,14 @@
+Claude Code points `ANTHROPIC_BASE_URL` at this loopback server. Every request:
+  1. is classified by method+path (`endpoints.classify`) — never URL substring;
+  2. for inference paths, the RAW wire body is read and (only here) decompressed
+     within DoS caps by `read_body_safe`. aiohttp's own request auto-decompression
+     is DISABLED in `build_app` (`auto_decompress=False`) — otherwise it would
+     inflate the body before our caps run, making them dead code. The decoded
+     plaintext is handed to a PLUGGABLE request transformer that returns a
+     `ProxyDecision` (forward masked body | block). Until a masker is wired (W3)
+     the DEFAULT transformer BLOCKS all inference — the fail-closed safety baseline;
+  3. is forwarded to the allowlisted upstream (`api.anthropic.com` only) with
+     hop-by-hop headers stripped, the query string reduced to an allowlist on
+     MASK paths (no unmasked byte channel), and redirects NOT followed while auth
+     is carried; the response streams back byte-for-byte unchanged;
+  4. any error / unexpected shape / over-cap decode / unknown endpoint -> BLOCK.

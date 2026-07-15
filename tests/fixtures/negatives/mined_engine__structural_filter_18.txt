@@ -1,0 +1,16 @@
+    def is_droppable(sp: Span) -> bool:
+        if sp.kind not in _SUPPRESSIBLE:
+            return False
+        # A disguised name (Title/Upper-case segments, or gazetteer-known snake/
+        # dotted token via _is_name_shaped) survives UNLESS immediately followed by
+        # a code marker (a call/assignment).
+        after = text[sp.end : sp.end + 1]
+        if _is_name_shaped(sp.text) and after not in _CODE_MARKER_AFTER:
+            return False
+        # Provably non-name structural class -> drop regardless of score.
+        if overlaps(sp, unambig):
+            return True
+        # Identifier-only overlap -> confidence gate: keep a confident detection.
+        if overlaps(sp, ident):
+            return sp.score < STRUCTURAL_KEEP_THRESHOLD
+        return False
